@@ -26,10 +26,12 @@ namespace DefectListWpfControl.DefectList.ViewModels
         private readonly ProductsStore _productsStore;
 
         private readonly ObservableCollection<MeasurementMapDictionaryViewModel> _items;
+        private readonly Dictionary<string, string> _columnFilters = new Dictionary<string, string>();
         private IReadOnlyList<ProductDto> _products;
 
         public CustomIdentity User { get; }
         public LoadingStateViewModel LoadingStateViewModel { get; } = new LoadingStateViewModel();
+        public ProductsStore ProductsStore => _productsStore;
 
         // --- Список справочников ---
 
@@ -46,33 +48,23 @@ namespace DefectListWpfControl.DefectList.ViewModels
                 ArchiveDictionaryCommand.OnCanExecuteChanged();
                 CreateVersionCommand.OnCanExecuteChanged();
                 OpenItemsCommand.OnCanExecuteChanged();
+                EditDictionaryCommand.OnCanExecuteChanged();
             }
         }
 
         // --- Фильтр ---
 
-        private int? _filterCodeLsf82;
-        public int? FilterCodeLsf82
+        public void SetColumnFilter(string columnName, string filterText)
         {
-            get { return _filterCodeLsf82; }
-            set
-            {
-                _filterCodeLsf82 = value;
-                NotifyPropertyChanged(nameof(FilterCodeLsf82));
-                ItemsView.Refresh();
-            }
-        }
+            if (string.IsNullOrWhiteSpace(columnName))
+                return;
 
-        private string _filterDetal;
-        public string FilterDetal
-        {
-            get { return _filterDetal; }
-            set
-            {
-                _filterDetal = value;
-                NotifyPropertyChanged(nameof(FilterDetal));
-                ItemsView.Refresh();
-            }
+            if (string.IsNullOrWhiteSpace(filterText))
+                _columnFilters.Remove(columnName);
+            else
+                _columnFilters[columnName] = filterText.Trim();
+
+            ItemsView.Refresh();
         }
 
         private bool _showArchived;
@@ -87,107 +79,16 @@ namespace DefectListWpfControl.DefectList.ViewModels
             }
         }
 
-        // --- Поля для создания нового справочника ---
-
-        private string _newDictionaryName;
-        public string NewDictionaryName
-        {
-            get { return _newDictionaryName; }
-            set
-            {
-                _newDictionaryName = value;
-                NotifyPropertyChanged(nameof(NewDictionaryName));
-                CreateDictionaryCommand.OnCanExecuteChanged();
-            }
-        }
-
-        private int _newDictionaryCodeLsf82;
-        public int NewDictionaryCodeLsf82
-        {
-            get { return _newDictionaryCodeLsf82; }
-            set
-            {
-                _newDictionaryCodeLsf82 = value;
-                NotifyPropertyChanged(nameof(NewDictionaryCodeLsf82));
-                CreateDictionaryCommand.OnCanExecuteChanged();
-            }
-        }
-
-        private string _newDictionaryDetal;
-        public string NewDictionaryDetal
-        {
-            get { return _newDictionaryDetal; }
-            set
-            {
-                _newDictionaryDetal = value;
-                NotifyPropertyChanged(nameof(NewDictionaryDetal));
-                CreateDictionaryCommand.OnCanExecuteChanged();
-            }
-        }
-
-        private int _newDictionaryFormId;
-        public int NewDictionaryFormId
-        {
-            get { return _newDictionaryFormId; }
-            set
-            {
-                _newDictionaryFormId = value;
-                NotifyPropertyChanged(nameof(NewDictionaryFormId));
-                CreateDictionaryCommand.OnCanExecuteChanged();
-            }
-        }
-
-        private string _newDictionaryComment;
-        public string NewDictionaryComment
-        {
-            get { return _newDictionaryComment; }
-            set { _newDictionaryComment = value; NotifyPropertyChanged(nameof(NewDictionaryComment)); }
-        }
-
-        private string _copyMeasurementMapDictionaryIdStr;
-
-        public string CopyMeasurementMapDictionaryIdStr
-        {
-            get { return _copyMeasurementMapDictionaryIdStr; }
-            set
-            {
-                _copyMeasurementMapDictionaryIdStr = value;
-                NotifyPropertyChanged(nameof(CopyMeasurementMapDictionaryIdStr));
-                CreateDictionaryCommand.OnCanExecuteChanged();
-            }
-        }
-
-        public int? CopyMeasurementMapDictionaryId
-        {
-            get
-            {
-                int id;
-                var isParse = int.TryParse(CopyMeasurementMapDictionaryIdStr, out id);
-
-                return isParse ? (int?) id : null;
-            }
-        }
-
-        // Список изделий с галочками — аналог альтернативных методов ремонта
-        public ObservableCollection<RootItemCheckBoxViewModel> RootItems { get; }
-
-        // Выбранные изделия — передаются в команду создания
-        public IReadOnlyList<RootItemCheckBoxViewModel> SelectedRootItems =>
-            RootItems
-                .Where(r => r.IsChecked)
-                .ToList();
-
         public ObservableCollection<MeasurementsMapTypeForm> TypeForms { get; }
 
         // --- Команды справочника ---
 
         public AsyncCommandBase LoadDictionariesCommand { get; }
-        public AsyncCommandBase CreateDictionaryCommand { get; }
+        public AsyncCommandBase OpenCreateDictionaryCommand { get; }
         public AsyncCommandBase ArchiveDictionaryCommand { get; }
         public AsyncCommandBase CreateVersionCommand { get; }
         public AsyncCommandBase OpenItemsCommand { get; }
-        public DelegateCommand OpenChoiceProductWindowCommand { get; }
-        public DelegateCommand OpenChoiceCopyProductWindowCommand { get; }
+        public AsyncCommandBase EditDictionaryCommand { get; }
 
         // --- Команды открытия lookup-справочников ---
 
@@ -198,6 +99,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
 
         // Событие → code-behind открывает MeasurementMapDictionaryItemsWindow
         public event Action<int> OpenItemsRequested;
+        public event Action<int> OpenDictionaryEditRequested;
+        public event Action OpenDictionaryCreateRequested;
 
         // Событие → code-behind открывает LookupDictionaryWindow для нужного Store
         public event Action<LookupStore> OpenLookupRequested;
@@ -229,16 +132,13 @@ namespace DefectListWpfControl.DefectList.ViewModels
 
             TypeForms = new ObservableCollection<MeasurementsMapTypeForm>(typeForms);
             _products = new List<ProductDto>();
-            // Инициализируем список изделий из Store (уже загружен при открытии формы)
-            RootItems = new ObservableCollection<RootItemCheckBoxViewModel>();
-
             // Команды справочника
             LoadDictionariesCommand = new LoadMeasurementMapDictionaryListCommand(LoadingStateViewModel, _store);
-            CreateDictionaryCommand = new CreateMeasurementMapDictionaryCommand(LoadingStateViewModel, _store, this);
+            OpenCreateDictionaryCommand = new OpenCreateMeasurementMapDictionaryCommand(this);
             ArchiveDictionaryCommand = new ArchiveMeasurementMapDictionaryCommand(LoadingStateViewModel, _store, this);
             CreateVersionCommand = new CreateMeasurementMapDictionaryVersionCommand(LoadingStateViewModel, _store, this);
             OpenItemsCommand = new OpenMeasurementMapDictionaryItemsCommand(this);
-            OpenChoiceProductWindowCommand = new DelegateCommand(_ => OpenChoiceProductWindow());
+            EditDictionaryCommand = new OpenEditMeasurementMapDictionaryCommand(this);
 
             // Команды открытия lookup-окон — DelegateCommand, т.к. логика тривиальная:
             // просто пробросить нужный Store в событие
@@ -261,6 +161,16 @@ namespace DefectListWpfControl.DefectList.ViewModels
             OpenItemsRequested?.Invoke(dictionaryId);
         }
 
+        internal void RequestOpenDictionaryEdit(int dictionaryId)
+        {
+            OpenDictionaryEditRequested?.Invoke(dictionaryId);
+        }
+
+        internal void RequestOpenDictionaryCreate()
+        {
+            OpenDictionaryCreateRequested?.Invoke();
+        }
+
         // Строит ViewModel для формы строк конкретного справочника.
         // Вызывается из code-behind при открытии MeasurementMapDictionaryItemsWindow.
         public MeasurementMapDictionaryItemsViewModel BuildItemsViewModel(int dictionaryId)
@@ -274,26 +184,42 @@ namespace DefectListWpfControl.DefectList.ViewModels
                 _requirementStore);
         }
 
-        public void ClearNewDictionaryFields()
+        public async Task<MeasurementMapDictionaryEditViewModel> BuildDictionaryEditViewModel(int dictionaryId)
         {
-            NewDictionaryName = null;
-            NewDictionaryCodeLsf82 = 0;
-            NewDictionaryDetal = null;
-            NewDictionaryFormId = 0;
-            NewDictionaryComment = null;
-            CopyMeasurementMapDictionaryIdStr = null;
+            var dictionary = _store.Dictionaries.FirstOrDefault(item => item.Id == dictionaryId);
+            if (dictionary == null || !dictionary.IsActive)
+                return null;
+
+            if (!_products.Any())
+                _products = (await _productsStore.GetAllDesignSpecifications()).ToList();
+
+            var product = _products.FirstOrDefault(item => item.CodeLsf82 == dictionary.Code_LSF82);
+            return new MeasurementMapDictionaryEditViewModel(
+                dictionary,
+                TypeForms.ToList(),
+                _store.RootItems,
+                _store,
+                product?.Name);
+        }
+
+        public MeasurementMapDictionaryEditViewModel BuildDictionaryCreateViewModel()
+        {
+            return new MeasurementMapDictionaryEditViewModel(null, TypeForms.ToList(), _store.RootItems, _store);
         }
 
         private async void OnDictionariesLoaded()
         {
+            var selectedDictionaryId = _selectedDictionary?.Id;
             _items.Clear();
             foreach (var d in _store.Dictionaries)
                 _items.Add(new MeasurementMapDictionaryViewModel(d));
+            _selectedDictionary = _items.FirstOrDefault(item => item.Id == selectedDictionaryId);
+            NotifyPropertyChanged(nameof(SelectedDictionary));
+            ArchiveDictionaryCommand?.OnCanExecuteChanged();
+            CreateVersionCommand?.OnCanExecuteChanged();
+            OpenItemsCommand?.OnCanExecuteChanged();
+            EditDictionaryCommand?.OnCanExecuteChanged();
             ItemsView.Refresh();
-
-            RootItems.Clear();
-            foreach (var rootItem in _store.RootItems.OrderBy(x => x.Izdel).ToList())
-                RootItems.Add(new RootItemCheckBoxViewModel(rootItem.Id, rootItem.Izdel));
 
             // Асинхронная подгрузка обозначения ДСЕ по CodeLSF82
             await Task.Run(async () =>
@@ -312,6 +238,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
                         vm.Detal = p.Name;
                 }
             });
+            ItemsView.Refresh();
         }
 
         private bool OnFilter(object obj)
@@ -319,26 +246,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
             var d = obj as MeasurementMapDictionaryViewModel;
             if (d == null) return false;
             if (!ShowArchived && !d.IsActive) return false;
-            if (FilterCodeLsf82.HasValue && d.Code_LSF82 != FilterCodeLsf82.Value) return false;
-            if (!string.IsNullOrEmpty(FilterDetal) && !string.IsNullOrEmpty(d.Detal) && !d.Detal.ToLower().Contains(FilterDetal.ToLower())) return false;
-            return true;
-        }
-
-        private void OpenChoiceProductWindow()
-        {
-            var choiceProductVm = ChoiceProductViewModel.LoadViewModel(_productsStore);
-            var choiceProductWindow = new ChoiceProductWindow(choiceProductVm);
-
-            choiceProductVm.ProductSelected += product =>
-            {
-                var selectedProduct = choiceProductVm.SelectedProduct;
-                NewDictionaryCodeLsf82 = selectedProduct?.Product.CodeLsf82 ?? 0;
-                NewDictionaryDetal = selectedProduct?.Product.Name ?? null;
-                NewDictionaryName = $"Шаблон {NewDictionaryDetal}";
-                choiceProductWindow.Close();
-            };
-
-            choiceProductWindow.ShowDialog();
+            return _columnFilters.All(filter => d.MatchesFilter(filter.Key, filter.Value));
         }
 
         protected override void ExecuteDispose()
@@ -350,28 +258,5 @@ namespace DefectListWpfControl.DefectList.ViewModels
             _store.DictionaryVersionCreated -= _ => OnDictionariesLoaded();
         }
 
-        public class RootItemCheckBoxViewModel : ObservableObject
-        {
-            public int Id { get; }
-            public string Name { get; }
-
-            private bool _isChecked;
-            public bool IsChecked
-            {
-                get { return _isChecked; }
-                set
-                {
-                    _isChecked = value;
-                    NotifyPropertyChanged(nameof(IsChecked));
-                }
-            }
-
-            public RootItemCheckBoxViewModel(int id, string name, bool isChecked = false)
-            {
-                Id = id;
-                Name = name;
-                _isChecked = isChecked;
-            }
-        }
     }
 }

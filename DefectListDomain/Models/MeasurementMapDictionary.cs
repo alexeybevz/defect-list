@@ -19,6 +19,7 @@ namespace DefectListDomain.Models
         public DateTime RecordDate { get; set; }
         public string UpdatedBy { get; set; }
         public IEnumerable<MeasurementMapDictionaryItem> Items { get; set; }
+        public List<string> SketchFilePaths { get; set; }
 
         // Привязки к изделиям. Заполняются при загрузке через
         // GetAllMeasurementMapDictionariesQuery (метод AttachBindingsAsync).

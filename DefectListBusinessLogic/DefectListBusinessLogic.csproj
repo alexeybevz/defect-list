@@ -98,6 +98,7 @@
     <Compile Include="Commands\CreateMeasurementMapDictionaryCommand.cs" />
     <Compile Include="Commands\CreateMeasurementMapDictionaryItemCommand.cs" />
     <Compile Include="Commands\CreateMeasurementMapDictionaryVersionCommand.cs" />
+    <Compile Include="Commands\UpdateMeasurementMapDictionaryCommand.cs" />
     <Compile Include="Commands\CreateNotificationEventSubscriberCommand.cs" />
     <Compile Include="Commands\CreateRootItemCommand.cs" />
     <Compile Include="Commands\DeleteBomHeaderCommand.cs" />
@@ -195,6 +196,7 @@
     <Compile Include="Services\EngineeringTextExcelRenderer.cs" />
     <Compile Include="Services\EngineeringTextParser.cs" />
     <Compile Include="Services\MeasurementMapItemPresenterService.cs" />
+    <Compile Include="Services\MeasurementMapDictionarySketchFileValidator.cs" />
     <Compile Include="Services\NotificationDispatchesService\BomItemsBzrChangesDailyDigestHandler.cs" />
     <Compile Include="Services\NotificationDispatchesService\HashBuilder.cs" />
     <Compile Include="Services\NotificationDispatchesService\NotificationHandlerResolver.cs" />

@@ -17,7 +17,6 @@
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!-- Ошибка / загрузка -->
@@ -64,37 +63,35 @@
             </StackPanel>
         </GroupBox>
 
-        <!-- Панель фильтров -->
-        <Grid Grid.Row="2"
-              Margin="0 0 0 8">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="120" />
-                <ColumnDefinition Width="20" />
-                <ColumnDefinition Width="Auto" />
-                <ColumnDefinition Width="120" />
-                <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="Auto" />
-            </Grid.ColumnDefinitions>
-            <Label Grid.Column="0"
-                   Content="Code_LSF82:"
-                   VerticalAlignment="Center" />
-            <TextBox Grid.Column="1"
-                     Text="{Binding FilterCodeLsf82, UpdateSourceTrigger=PropertyChanged}"
-                     VerticalContentAlignment="Center"
-                     Height="26" />
-            <Label Grid.Column="3"
-                   Content="Обозначение ДСЕ:"
-                   VerticalAlignment="Center" />
-            <TextBox Grid.Column="4"
-                     Text="{Binding FilterDetal, UpdateSourceTrigger=PropertyChanged}"
-                     VerticalContentAlignment="Center"
-                     Height="26" />
-            <CheckBox Grid.Column="6"
-                      Content="Показывать архивные"
-                      IsChecked="{Binding ShowArchived}"
-                      VerticalAlignment="Center" />
-        </Grid>
+        <!-- Кнопки действий со справочником -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    Margin="0 10 0 10">
+            <Button Content="Создать"
+                    Command="{Binding OpenCreateDictionaryCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Padding="14 5"
+                    Margin="0 0 8 0" />
+            <Button Content="Редактировать"
+                    Command="{Binding EditDictionaryCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Padding="14 5"
+                    Margin="0 0 8 0" />
+            <Button Content="Открыть строки"
+                    Command="{Binding OpenItemsCommand}"
+                    Style="{StaticResource PrimaryButton}"
+                    Padding="14 5"
+                    Margin="0 0 8 0" />
+            <Button Content="Архивировать"
+                    Command="{Binding ArchiveDictionaryCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Padding="14 5"
+                    Margin="0 0 8 0" />
+            <Button Content="Архивировать и создать новую версию"
+                    Command="{Binding CreateVersionCommand}"
+                    Style="{StaticResource SecondaryButton}"
+                    Padding="14 5" />
+        </StackPanel>
 
         <!-- Таблица справочников -->
         <DataGrid Grid.Row="3"
@@ -103,6 +100,9 @@
                   SelectedItem="{Binding SelectedDictionary, Mode=TwoWay}"
                   AutoGenerateColumns="False"
                   CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  RowHeaderWidth="0"
+                  VerticalScrollBarVisibility="Visible"
                   SelectionMode="Single"
                   SelectionUnit="FullRow"
                   IsReadOnly="True"
@@ -125,31 +125,39 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="Id"
                                     Binding="{Binding Id}"
+                                    SortMemberPath="Id"
                                     Width="50"
                                     x:Name="dataGridColumnId" />
                 <DataGridTextColumn Header="Наименование"
                                     Binding="{Binding Name}"
+                                    SortMemberPath="Name"
                                     Width="200" />
                 <DataGridTextColumn Header="Code_LSF82"
                                     Binding="{Binding Code_LSF82}"
+                                    SortMemberPath="Code_LSF82"
                                     Width="100"
                                     x:Name="dataGridColumnCode_LSF82" />
                 <DataGridTextColumn Header="Обозначение ДСЕ"
                                     Binding="{Binding Detal}"
+                                    SortMemberPath="Detal"
                                     Width="*"
                                     x:Name="dataGridColumnDetal" />
                 <DataGridTextColumn Header="Привязка к изделиям"
                                     Binding="{Binding BoundRootItemNames}"
+                                    SortMemberPath="BoundRootItemNames"
                                     Width="*" />
                 <DataGridTextColumn Header="Форма"
                                     Binding="{Binding MeasurementsMapTypeFormName}"
+                                    SortMemberPath="MeasurementsMapTypeFormName"
                                     Width="100"
                                     x:Name="dataGridColumnMeasurementsMapTypeFormName" />
                 <DataGridTextColumn Header="Версия"
                                     Binding="{Binding Version}"
+                                    SortMemberPath="Version"
                                     Width="70"
                                     x:Name="dataGridColumnVersion" />
                 <DataGridTemplateColumn Header="Активен"
+                                        SortMemberPath="IsActive"
                                         Width="80"
                                         x:Name="dataGridColumnIsActive">
                     <DataGridTemplateColumn.CellTemplate>
@@ -162,144 +170,87 @@
                 </DataGridTemplateColumn>
                 <DataGridTextColumn Header="Комментарий"
                                     Binding="{Binding Comment}"
+                                    SortMemberPath="Comment"
                                     Width="150"
                                     x:Name="dataGridColumnComment" />
                 <DataGridTextColumn Header="Создан"
                                     Binding="{Binding CreatedBy}"
+                                    SortMemberPath="CreatedBy"
                                     Width="120"
-                                    x:Name="dataGridColumnCreatedBy"/>
+                                    x:Name="dataGridColumnCreatedBy" />
                 <DataGridTextColumn Header="Дата создания"
                                     Binding="{Binding CreateDate, StringFormat=\{0:dd.MM.yyyy\}}"
+                                    SortMemberPath="CreateDate"
                                     Width="110"
-                                    x:Name="dataGridColumnCreatedDate"/>
+                                    x:Name="dataGridColumnCreatedDate" />
             </DataGrid.Columns>
         </DataGrid>
 
-        <!-- Кнопки действий со справочником -->
-        <StackPanel Grid.Row="4"
-                    Orientation="Horizontal"
-                    Margin="0 10 0 10">
-            <Button Content="Открыть строки"
-                    Command="{Binding OpenItemsCommand}"
-                    Style="{StaticResource PrimaryButton}"
-                    Padding="14 5"
-                    Margin="0 0 8 0" />
-            <Button Content="Создать новую версию"
-                    Command="{Binding CreateVersionCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    Padding="14 5"
-                    Margin="0 0 8 0" />
-            <Button Content="Архивировать"
-                    Command="{Binding ArchiveDictionaryCommand}"
-                    Style="{StaticResource SecondaryButton}"
-                    Padding="14 5" />
-        </StackPanel>
+        <GroupBox Grid.Row="4"
+                  Header="Фильтр по столбцам"
+                  Margin="0 15 0 0">
+            <GroupBox.Template>
+                <ControlTemplate TargetType="GroupBox">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <!-- Заголовок -->
+                            <RowDefinition Height="Auto" />
+                            <!-- Линия -->
+                            <RowDefinition Height="*" />
+                            <!-- Контент -->
+                        </Grid.RowDefinitions>
 
-        <!-- Создание нового справочника -->
-        <GroupBox Grid.Row="5"
-                  Header="Создать новый справочник"
-                  Padding="10 6">
+                        <!-- Заголовок (стоит НАД линией, не перечёркнут) -->
+                        <ContentPresenter Grid.Row="0"
+                                          ContentSource="Header"
+                                          RecognizesAccessKey="True"
+                                          Margin="0,0,0,4" />
+
+                        <!-- Верхняя линия -->
+                        <Border Grid.Row="1"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="0,1,0,0"
+                                Height="1" />
+
+                        <!-- Контент -->
+                        <ContentPresenter Grid.Row="2"
+                                          Margin="0,4,0,0" />
+                    </Grid>
+                </ControlTemplate>
+            </GroupBox.Template>
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="110" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="12" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="160" />
-                    <ColumnDefinition Width="12" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="*" />
-                    <ColumnDefinition Width="12" />
-                    <ColumnDefinition Width="Auto" />
-                    <ColumnDefinition Width="110" />
-                    <ColumnDefinition Width="25" />
-                    <ColumnDefinition Width="Auto" />
-                </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
-                    <RowDefinition Height="10" />
-                    <RowDefinition Height="100" />
+                    <RowDefinition Height="Auto" />
                 </Grid.RowDefinitions>
-                <Label Grid.Column="0"
-                       Content="ДСЕ:"
-                       VerticalAlignment="Center" />
-                <TextBox Grid.Column="1"
-                         Text="{Binding NewDictionaryDetal, UpdateSourceTrigger=PropertyChanged}"
-                         VerticalContentAlignment="Center"
-                         Height="26"
-                         IsEnabled="False"/>
-                <Button Grid.Column="2"
-                        Content="..."
-                        Command="{Binding OpenChoiceProductWindowCommand}"
-                        Style="{StaticResource SecondaryButton}"
-                        Padding="14 4"
-                        Margin="2 0 0 0" />
-                <Label Grid.Column="4"
-                       Content="Форма:"
-                       VerticalAlignment="Center" />
-                <ComboBox Grid.Column="5"
-                          ItemsSource="{Binding TypeForms}"
-                          SelectedValuePath="Id"
-                          DisplayMemberPath="Name"
-                          SelectedValue="{Binding NewDictionaryFormId}"
-                          Height="26" />
-
-                <Label Grid.Column="7"
-                       Content="Наименование:"
-                       VerticalAlignment="Center" />
-                <TextBox Grid.Column="8"
-                         Text="{Binding NewDictionaryName, UpdateSourceTrigger=PropertyChanged}"
-                         VerticalContentAlignment="Center"
-                         Height="26" />
-
-                <Label Grid.Column="10"
-                       Content="Взять строки карты с ID:"
-                       VerticalAlignment="Center" />
-                <TextBox Grid.Column="11"
-                         Text="{Binding CopyMeasurementMapDictionaryIdStr, UpdateSourceTrigger=PropertyChanged}"
-                         VerticalContentAlignment="Center"
-                         Height="26" />
-
-                <Button Grid.Column="13"
-                        Content="Создать"
-                        Command="{Binding CreateDictionaryCommand}"
-                        Style="{StaticResource SecondaryButton}"
-                        Padding="14 4" />
-
-                <Label Grid.Column="7"
-                       Grid.Row="2"
-                       Content="Комментарий:"
-                       VerticalAlignment="Center" />
-                <TextBox Grid.Column="8"
-                         Grid.Row="2"
-                         Text="{Binding NewDictionaryComment, UpdateSourceTrigger=PropertyChanged}"
-                         VerticalContentAlignment="Center"
-                         Height="26" />
-
-                <ListBox Grid.Row="2"
-                         Grid.ColumnSpan="3"
-                         Width="250"
-                         ItemsSource="{Binding RootItems}"
-                         SelectionMode="Multiple"
-                         BorderBrush="#ccc">
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <CheckBox IsChecked="{Binding IsChecked}"
-                                      Content="{Binding Name}"
-                                      Padding="4 2" />
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                    <ListBox.ItemContainerStyle>
-                        <Style TargetType="ListBoxItem">
-                            <!-- Отключаем стандартную подсветку ListBox — выбор идёт через CheckBox -->
-                            <Setter Property="Focusable"
-                                    Value="False" />
-                            <Setter Property="HorizontalContentAlignment"
-                                    Value="Stretch" />
-                        </Style>
-                    </ListBox.ItemContainerStyle>
-                </ListBox>
+                <CheckBox Grid.Row="0"
+                          Content="Показывать архивные"
+                          IsChecked="{Binding ShowArchived}"
+                          HorizontalAlignment="Left"
+                          Margin="0 10 4 10"
+                          Cursor="Hand" />
+                <DataGrid Grid.Row="1"
+                          x:Name="ColumnFilterGrid"
+                          Height="55"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          CanUserDeleteRows="False"
+                          CanUserReorderColumns="False"
+                          CanUserResizeColumns="False"
+                          CanUserResizeRows="False"
+                          CanUserSortColumns="False"
+                          HeadersVisibility="Column"
+                          RowHeaderWidth="0"
+                          SelectionMode="Single"
+                          SelectionUnit="Cell"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Visible"
+                          BorderBrush="#ccc"
+                          GridLinesVisibility="None"
+                          HorizontalGridLinesBrush="Transparent"
+                          VerticalGridLinesBrush="Transparent">
+                </DataGrid>
             </Grid>
         </GroupBox>
     </Grid>

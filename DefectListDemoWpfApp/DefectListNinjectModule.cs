@@ -109,6 +109,7 @@ namespace DefectListDemoWpfApp
             Bind<IDeleteMeasurementMapDictionaryItemCommand>().To<DeleteMeasurementMapDictionaryItemCommand>().InTransientScope();
             Bind<ISaveLookupItemCommand>().To<SaveLookupItemCommand>().InTransientScope();
             Bind<IUpdateMeasurementMapDictionaryItemCommand>().To<UpdateMeasurementMapDictionaryItemCommand>().InTransientScope();
+            Bind<IUpdateMeasurementMapDictionaryCommand>().To<UpdateMeasurementMapDictionaryCommand>().InTransientScope();
             Bind<IGetAllMeasurementMapDictionariesQuery>().To<GetAllMeasurementMapDictionariesQuery>().InTransientScope();
             Bind<IGetLookupItemsQuery>().To<GetLookupItemsQuery>().InTransientScope();
             Bind<IGetMeasurementMapDictionaryByIdQuery>().To<GetMeasurementMapDictionaryByIdQuery>().InTransientScope();

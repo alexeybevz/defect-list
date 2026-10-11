@@ -41,6 +41,7 @@ namespace DefectListBusinessLogic.Queries
                     return dictionaries;
 
                 await AttachBindingsAsync(conn, dictionaries);
+                await AttachSketchFilePathsAsync(conn, dictionaries);
 
                 return dictionaries;
             }
@@ -83,6 +84,37 @@ namespace DefectListBusinessLogic.Queries
                     ? bindings.OrderBy(x => x.RootItemName).ToList()
                     : new List<MeasurementMapDictionaryBinding>();
             }
+        }
+
+        private async Task AttachSketchFilePathsAsync(
+            IDbConnection conn,
+            List<MeasurementMapDictionary> dictionaries)
+        {
+            const string sql = @"
+                SELECT MeasurementMapDictionaryId, SketchFilePath
+                FROM MeasurementMapDictionarySketchFile
+                WHERE MeasurementMapDictionaryId IN @Ids";
+
+            var rows = (await conn.QueryAsync<MeasurementMapDictionarySketchFileRow>(
+                sql,
+                new { Ids = dictionaries.Select(dictionary => dictionary.Id).ToArray() })).ToList();
+            var pathsByDictionaryId = rows
+                .GroupBy(row => row.MeasurementMapDictionaryId)
+                .ToDictionary(group => group.Key, group => group.Select(row => row.SketchFilePath).ToList());
+
+            foreach (var dictionary in dictionaries)
+            {
+                List<string> sketchFilePaths;
+                dictionary.SketchFilePaths = pathsByDictionaryId.TryGetValue(dictionary.Id, out sketchFilePaths)
+                    ? sketchFilePaths
+                    : new List<string>();
+            }
+        }
+
+        private class MeasurementMapDictionarySketchFileRow
+        {
+            public int MeasurementMapDictionaryId { get; set; }
+            public string SketchFilePath { get; set; }
         }
     }
 }

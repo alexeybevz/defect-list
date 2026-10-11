@@ -6,6 +6,7 @@ using Dapper;
 using DefectListDomain.Commands;
 using DefectListDomain.Exceptions;
 using DefectListDomain.Models;
+using DefectListBusinessLogic.Services;
 using ReporterBusinessLogic.Services.DbConnectionsFactory;
 
 namespace DefectListBusinessLogic.Commands
@@ -21,6 +22,8 @@ namespace DefectListBusinessLogic.Commands
 
         public async Task<MeasurementMapDictionary> ExecuteAsync(MeasurementMapDictionary dictionary, IReadOnlyList<RootItem> rootItems, string createdBy)
         {
+            MeasurementMapDictionarySketchFileValidator.EnsureFilesExist(dictionary.SketchFilePaths);
+
             const string insertSql = @"
                 INSERT INTO MeasurementMapDictionary
                     (Name, Code_LSF82, MeasurementsMapTypeFormId, Version, IsActive,
@@ -42,6 +45,10 @@ namespace DefectListBusinessLogic.Commands
                     (MeasurementMapDictionaryId, RootItemId, Code_LSF82, CreateDate, CreatedBy)
                 VALUES
                     (@DictionaryId, @RootItemId, @Code_LSF82, GETDATE(), @CreatedBy)";
+
+            const string insertSketchFileSql = @"
+                INSERT INTO MeasurementMapDictionarySketchFile (MeasurementMapDictionaryId, SketchFilePath)
+                VALUES (@DictionaryId, @SketchFilePath)";
 
             using (var db = await CreateOpenConnectionAsync())
             using (var tran = db.BeginTransaction())
@@ -71,6 +78,15 @@ namespace DefectListBusinessLogic.Commands
                             tran);
                     }
 
+                    foreach (var sketchFilePath in dictionary.SketchFilePaths ?? new List<string>())
+                    {
+                        await db.ExecuteAsync(insertSketchFileSql, new
+                        {
+                            DictionaryId = id,
+                            SketchFilePath = sketchFilePath
+                        }, tran);
+                    }
+
                     await db.ExecuteAsync(logSql, new
                     {
                         Id = id,
@@ -92,6 +108,7 @@ namespace DefectListBusinessLogic.Commands
                         MeasurementsMapTypeFormId = dictionary.MeasurementsMapTypeFormId,
                         Version = 1,
                         IsActive = true,
+                        SketchFilePaths = dictionary.SketchFilePaths ?? new List<string>(),
                         Bindings = rootItems.Select(r => new MeasurementMapDictionaryBinding
                         {
                             MeasurementMapDictionaryId = id,

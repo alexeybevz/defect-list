@@ -82,6 +82,14 @@ namespace DefectListBusinessLogic.Queries
 
                 await AttachBindingsAsync(conn, dictionary);
 
+                const string sketchFilePathsSql = @"
+                    SELECT SketchFilePath
+                    FROM MeasurementMapDictionarySketchFile
+                    WHERE MeasurementMapDictionaryId = @DictionaryId";
+                dictionary.SketchFilePaths = (await conn.QueryAsync<string>(
+                    sketchFilePathsSql,
+                    new { DictionaryId = dictionary.Id })).ToList();
+
                 return dictionary;
             }
         }

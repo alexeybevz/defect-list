@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
+using System.Windows.Media;
 using DefectListDomain.Models;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.ViewModels;
@@ -22,8 +24,111 @@ namespace DefectListWpfControl.DefectList.Views
             var vm = DataContext as MeasurementMapDictionaryListViewModel;
             if (vm == null) return;
 
+            BuildColumnFilters();
             vm.OpenItemsRequested += OnOpenItemsRequested;
+            vm.OpenDictionaryEditRequested += OnOpenDictionaryEditRequested;
+            vm.OpenDictionaryCreateRequested += OnOpenDictionaryCreateRequested;
             vm.OpenLookupRequested += OnOpenLookupRequested;
+        }
+
+        private void DataGridColumnFilter_OnTextChanged(object sender, TextChangedEventArgs e)
+        {
+            var textBox = sender as TextBox;
+            var viewModel = DataContext as MeasurementMapDictionaryListViewModel;
+            var columnName = textBox?.Tag as string;
+            if (textBox == null || string.IsNullOrWhiteSpace(columnName) || viewModel == null)
+                return;
+
+            viewModel.SetColumnFilter(columnName, textBox.Text);
+        }
+
+        private void BuildColumnFilters()
+        {
+            ColumnFilterGrid.Columns.Clear();
+            ColumnFilterGrid.ItemsSource = new[] { new object() };
+
+            foreach (var column in DataGridDictionaries.Columns)
+            {
+                if (string.IsNullOrWhiteSpace(column.SortMemberPath))
+                    continue;
+
+                var textBoxFactory = new FrameworkElementFactory(typeof(TextBox));
+                textBoxFactory.SetValue(TextBox.TagProperty, column.SortMemberPath);
+                textBoxFactory.SetValue(TextBox.HeightProperty, 27.0);
+                textBoxFactory.SetValue(TextBox.PaddingProperty, new Thickness(5, 2, 5, 2));
+                textBoxFactory.SetValue(TextBox.VerticalContentAlignmentProperty, VerticalAlignment.Center);
+                textBoxFactory.SetValue(TextBox.ToolTipProperty, $"Фильтр столбца {column.Header}");
+                textBoxFactory.AddHandler(TextBox.TextChangedEvent,
+                    new TextChangedEventHandler(DataGridColumnFilter_OnTextChanged));
+
+                var cellTemplate = new DataTemplate
+                {
+                    VisualTree = textBoxFactory
+                };
+
+                var filterColumn = new DataGridTemplateColumn
+                {
+                    Header = column.Header,
+                    SortMemberPath = column.SortMemberPath,
+                    CellTemplate = cellTemplate
+                };
+                BindingOperations.SetBinding(
+                    filterColumn,
+                    DataGridColumn.WidthProperty,
+                    new Binding(nameof(DataGridColumn.Width)) { Source = column });
+                ColumnFilterGrid.Columns.Add(filterColumn);
+            }
+        }
+
+        private async void OnOpenDictionaryEditRequested(int dictionaryId)
+        {
+            var vm = DataContext as MeasurementMapDictionaryListViewModel;
+            if (vm == null) return;
+
+            var editVm = await vm.BuildDictionaryEditViewModel(dictionaryId);
+            OpenDictionaryEditor(vm, editVm);
+        }
+
+        private void OnOpenDictionaryCreateRequested()
+        {
+            var vm = DataContext as MeasurementMapDictionaryListViewModel;
+            OpenDictionaryEditor(vm, vm?.BuildDictionaryCreateViewModel());
+        }
+
+        private void OpenDictionaryEditor(
+            MeasurementMapDictionaryListViewModel listVm,
+            MeasurementMapDictionaryEditViewModel editVm)
+        {
+            if (listVm == null || editVm == null) return;
+
+            var editWindow = new MeasurementMapDictionaryEditWindow
+            {
+                DataContext = editVm,
+                Owner = this
+            };
+            editVm.OpenProductPickerRequested += () => OpenProductPicker(listVm, editVm, editWindow);
+            editVm.SavedCallback = () => editWindow.Close();
+            editWindow.ShowDialog();
+        }
+
+        private void OpenProductPicker(
+            MeasurementMapDictionaryListViewModel listVm,
+            MeasurementMapDictionaryEditViewModel editVm,
+            Window owner)
+        {
+            var choiceProductVm = ChoiceProductViewModel.LoadViewModel(listVm.ProductsStore);
+            var choiceProductWindow = new ChoiceProductWindow(choiceProductVm)
+            {
+                Owner = owner
+            };
+
+            choiceProductVm.ProductSelected += product =>
+            {
+                editVm.SelectProduct(product);
+                choiceProductWindow.Close();
+            };
+
+            choiceProductWindow.ShowDialog();
         }
 
         // Открываем форму строк выбранного справочника
@@ -110,6 +215,8 @@ namespace DefectListWpfControl.DefectList.Views
             if (vm != null)
             {
                 vm.OpenItemsRequested -= OnOpenItemsRequested;
+                vm.OpenDictionaryEditRequested -= OnOpenDictionaryEditRequested;
+                vm.OpenDictionaryCreateRequested -= OnOpenDictionaryCreateRequested;
                 vm.OpenLookupRequested -= OnOpenLookupRequested;
                 vm.Dispose();
             }

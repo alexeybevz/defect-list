@@ -14,6 +14,7 @@ namespace DefectListWpfControl.DefectList.Stores
         private readonly IGetAllMeasurementMapDictionariesQuery _getAllQuery;
         private readonly IGetMeasurementMapDictionaryByIdQuery _getByIdQuery;
         private readonly ICreateMeasurementMapDictionaryCommand _createCommand;
+        private readonly IUpdateMeasurementMapDictionaryCommand _updateCommand;
         private readonly IArchiveMeasurementMapDictionaryCommand _archiveCommand;
         private readonly ICreateMeasurementMapDictionaryVersionCommand _createVersionCommand;
         private readonly ICopyMeasurementMapDictionaryCommand _copyCommand;
@@ -49,6 +50,7 @@ namespace DefectListWpfControl.DefectList.Stores
             IGetAllMeasurementMapDictionariesQuery getAllQuery,
             IGetMeasurementMapDictionaryByIdQuery getByIdQuery,
             ICreateMeasurementMapDictionaryCommand createCommand,
+            IUpdateMeasurementMapDictionaryCommand updateCommand,
             IArchiveMeasurementMapDictionaryCommand archiveCommand,
             ICreateMeasurementMapDictionaryVersionCommand createVersionCommand,
             ICopyMeasurementMapDictionaryCommand copyCommand,
@@ -60,6 +62,7 @@ namespace DefectListWpfControl.DefectList.Stores
             _getAllQuery = getAllQuery;
             _getByIdQuery = getByIdQuery;
             _createCommand = createCommand;
+            _updateCommand = updateCommand;
             _archiveCommand = archiveCommand;
             _createVersionCommand = createVersionCommand;
             _copyCommand = copyCommand;
@@ -101,6 +104,12 @@ namespace DefectListWpfControl.DefectList.Stores
             dictionary.Id = newDictionary.Id;
             _dictionaries.Add(dictionary);
             DictionaryCreated?.Invoke(dictionary);
+        }
+
+        public async Task UpdateAsync(MeasurementMapDictionary dictionary, IReadOnlyList<RootItem> rootItems, string updatedBy)
+        {
+            await _updateCommand.ExecuteAsync(dictionary, rootItems, updatedBy);
+            await LoadAllAsync();
         }
 
         // Создать новый пустой справочник и скопировать в него items из другого справочника

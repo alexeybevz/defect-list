@@ -5,6 +5,7 @@ using Dapper;
 using DefectListDomain.Commands;
 using DefectListDomain.Models;
 using DefectListDomain.Queries;
+using DefectListBusinessLogic.Services;
 using ReporterBusinessLogic.Services.DbConnectionsFactory;
 
 namespace DefectListBusinessLogic.Commands
@@ -127,8 +128,13 @@ namespace DefectListBusinessLogic.Commands
                 VALUES
                     (@DictionaryId, @RootItemId, @Code_LSF82, GETDATE(), @CreatedBy)";
 
+            const string insertSketchFileSql = @"
+                INSERT INTO MeasurementMapDictionarySketchFile (MeasurementMapDictionaryId, SketchFilePath)
+                VALUES (@DictionaryId, @SketchFilePath)";
+
             // 1. Читаем источник
             var src = await _getMeasurementMapDictionaryByIdQuery.ExecuteAsync(sourceDictionaryId);
+            MeasurementMapDictionarySketchFileValidator.EnsureFilesExist(src?.SketchFilePaths);
 
             using (var db = await CreateOpenConnectionAsync())
             using (var tran = db.BeginTransaction())
@@ -208,6 +214,16 @@ namespace DefectListBusinessLogic.Commands
                                 CreatedBy = createdBy
                             },
                             tran);
+                    }
+
+                    // 7 Вставляем ссылки на файлы с эскизами
+                    foreach (var sketchFilePath in src.SketchFilePaths ?? new List<string>())
+                    {
+                        await db.ExecuteAsync(insertSketchFileSql, new
+                        {
+                            DictionaryId = newId,
+                            SketchFilePath = sketchFilePath
+                        }, tran);
                     }
 
                     await db.ExecuteAsync(insertLogSql, new

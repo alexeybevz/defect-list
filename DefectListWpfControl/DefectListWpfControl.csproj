@@ -162,10 +162,13 @@
     <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\LoadMeasurementMapDictionaryItemsCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\LoadMeasurementMapDictionaryListCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\OpenCreateDictionaryItemCommand.cs" />
+    <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\OpenCreateMeasurementMapDictionaryCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\OpenEditDictionaryItemCommand.cs" />
+    <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\OpenEditMeasurementMapDictionaryCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\OpenMeasurementMapDictionaryItemsCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\OpenMeasurementMapDictionaryListWindowCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\SaveLookupItemCommand.cs" />
+    <Compile Include="DefectList\Commands\MeasurementMapDictionaryCommands\SaveMeasurementMapDictionaryCommand.cs" />
     <Compile Include="DefectList\Commands\ReportCommands\AdditionalMaterialsReportCommand.cs" />
     <Compile Include="DefectList\Commands\ReportCommands\ChangesFinalDecisionReportCommand.cs" />
     <Compile Include="DefectList\Commands\ReportCommands\DefectListItemsChangesReportCommand.cs" />
@@ -252,6 +255,7 @@
     <Compile Include="DefectList\ViewModels\LookupDictionaryViewModel.cs" />
     <Compile Include="DefectList\ViewModels\LookupItemViewModel.cs" />
     <Compile Include="DefectList\ViewModels\MeasurementMapDictionaryItemEditViewModel.cs" />
+    <Compile Include="DefectList\ViewModels\MeasurementMapDictionaryEditViewModel.cs" />
     <Compile Include="DefectList\ViewModels\MeasurementMapDictionaryItemsViewModel.cs" />
     <Compile Include="DefectList\ViewModels\MeasurementMapDictionaryItemViewModel.cs" />
     <Compile Include="DefectList\ViewModels\MeasurementMapDictionaryListViewModel.cs" />
@@ -311,6 +315,9 @@
     </Compile>
     <Compile Include="DefectList\Views\MeasurementMapDictionaryItemEditWindow.xaml.cs">
       <DependentUpon>MeasurementMapDictionaryItemEditWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DefectList\Views\MeasurementMapDictionaryEditWindow.xaml.cs">
+      <DependentUpon>MeasurementMapDictionaryEditWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="DefectList\Views\MeasurementMapDictionaryItemsWindow.xaml.cs">
       <DependentUpon>MeasurementMapDictionaryItemsWindow.xaml</DependentUpon>
@@ -457,6 +464,10 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Include="DefectList\Views\MeasurementMapDictionaryItemEditWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DefectList\Views\MeasurementMapDictionaryEditWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
