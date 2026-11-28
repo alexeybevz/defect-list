@@ -7,23 +7,26 @@ using DefectListWpfControl.DefectList.ViewModels;
 using DefectListWpfControl.ViewModelImplement;
 using ReporterDomain.Auth;
 
-namespace DefectListWpfControl.DefectList.Commands.MeasurementMapCommands
+namespace DefectListWpfControl.DefectList.Commands.ReportCommands
 {
     public class ExportMeasurementMapCommand : AsyncCommandBase
     {
         private readonly DefectListItemViewModel _defectListItemViewModel;
         private readonly MeasurementMapStore _measurementMapStore;
         private readonly SelectedBomItemStore _selectedBomItemStore;
+        private readonly IMeasurementMapReport _measurementMapReport;
         private readonly CustomIdentity _user;
 
         public ExportMeasurementMapCommand(
             DefectListItemViewModel defectListItemViewModel,
             MeasurementMapStore measurementMapStore,
-            SelectedBomItemStore selectedBomItemStore)
+            SelectedBomItemStore selectedBomItemStore,
+            IMeasurementMapReport measurementMapReport)
         {
             _defectListItemViewModel = defectListItemViewModel;
             _measurementMapStore = measurementMapStore;
             _selectedBomItemStore = selectedBomItemStore;
+            _measurementMapReport = measurementMapReport;
             _user = Thread.CurrentPrincipal.Identity as CustomIdentity;
         }
 
@@ -33,8 +36,7 @@ namespace DefectListWpfControl.DefectList.Commands.MeasurementMapCommands
 
             try
             {
-                var report = DefectListIocKernel.Get<IMeasurementMapReport>();
-                await report.CreateAsync(
+                await _measurementMapReport.CreateAsync(
                     _measurementMapStore.MeasurementMap,
                     _selectedBomItemStore.SelectedBomItem,
                     _defectListItemViewModel.BomHeader,

@@ -15,17 +15,20 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
         private readonly ChangesFinalDecisionReportViewModel _changesFinalDecisionReportViewModel;
         private readonly BomItemsStore _bomItemsStore;
         private readonly ProductsStore _productsStore;
+        private readonly IChangesFinalDecisionReport _changesFinalDecisionReport;
         private readonly string _userName;
 
         public ChangesFinalDecisionReportCommand(
             ChangesFinalDecisionReportViewModel changesFinalDecisionReportViewModel,
             BomItemsStore bomItemsStore,
             ProductsStore productsStore,
+            IChangesFinalDecisionReport changesFinalDecisionReport,
             string userName)
         {
             _changesFinalDecisionReportViewModel = changesFinalDecisionReportViewModel;
             _bomItemsStore = bomItemsStore;
             _productsStore = productsStore;
+            _changesFinalDecisionReport = changesFinalDecisionReport;
             _userName = userName;
         }
 
@@ -47,8 +50,7 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
 
                 _changesFinalDecisionReportViewModel.ExecutingStatus = "Формирование excel файла ...";
 
-                var reportBuilder = DefectListIocKernel.Get<IChangesFinalDecisionReport>();
-                var isReportCreated = await reportBuilder.CreateAsync(data, productsDistinctShopEntries, _userName);
+                var isReportCreated = await _changesFinalDecisionReport.CreateAsync(data, productsDistinctShopEntries, _userName);
                 if (isReportCreated)
                 {
                     _changesFinalDecisionReportViewModel.IsLoading = false;

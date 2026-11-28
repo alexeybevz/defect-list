@@ -1,4 +1,6 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using DefectListDomain.Dtos;
 using DefectListDomain.ExternalData;
@@ -9,6 +11,20 @@ namespace DefectListWpfControl.DefectList.Stores
     {
         private readonly IGetAllProductDtoQuery _getAllProductDtoQuery;
         private readonly IGetAllDistinctShopEntriesQuery _getAllDistinctShopEntriesQuery;
+        private readonly SemaphoreSlim _designSpecificationsLock = new SemaphoreSlim(1, 1);
+        private IReadOnlyList<ProductDto> _designSpecifications;
+        public bool HasLoadedDesignSpecifications => _designSpecifications != null;
+
+        public IReadOnlyList<ProductDto> LoadedDesignSpecifications
+        {
+            get
+            {
+                if (_designSpecifications == null)
+                    throw new System.InvalidOperationException("Номенклатура еще не загружена.");
+
+                return _designSpecifications;
+            }
+        }
 
         public ProductsStore(
             IGetAllProductDtoQuery getAllProductDtoQuery,
@@ -18,9 +34,29 @@ namespace DefectListWpfControl.DefectList.Stores
             _getAllDistinctShopEntriesQuery = getAllDistinctShopEntriesQuery;
         }
 
-        public async Task<IEnumerable<ProductDto>> GetAllDesignSpecifications()
+        public async Task<IEnumerable<ProductDto>> GetAllDesignSpecifications(bool useCache = false)
         {
-            return await _getAllProductDtoQuery.ExecuteDesignSpecification();
+            if (!useCache)
+                return await _getAllProductDtoQuery.ExecuteDesignSpecification();
+
+            if (_designSpecifications != null)
+                return _designSpecifications;
+
+            await _designSpecificationsLock.WaitAsync();
+            try
+            {
+                if (_designSpecifications == null)
+                {
+                    var products = await _getAllProductDtoQuery.ExecuteDesignSpecification();
+                    _designSpecifications = products.ToList();
+                }
+
+                return _designSpecifications;
+            }
+            finally
+            {
+                _designSpecificationsLock.Release();
+            }
         }
 
         public async Task<ProductDto> GetProductByDetals(string detals)

@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading;
 using System.Windows.Data;
 using System.Windows.Input;
+using DefectListDomain.CreatingReports;
 using DefectListDomain.Models;
 using DefectListWpfControl.DefectList.Commands.BomHeaderCommands;
 using DefectListWpfControl.DefectList.Commands.ReportCommands;
@@ -144,6 +145,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
         public ICommand FilterSettingsCommand { get; }
         public ICommand LoadBomItemsToBomHeaderCommand { get; }
         public ICommand OpenMeasurementMapDictionaryListWindowCommand { get; }
+        public ICommand OpenRepairMethodToItemListWindowCommand { get; }
+        public ICommand OpenRepairMethodListWindowCommand { get; }
 
         private DefectListHeaderViewModel(
             BomHeadersStore bomHeadersStore,
@@ -153,7 +156,12 @@ namespace DefectListWpfControl.DefectList.ViewModels
             RootItemsStore rootItemsStore,
             OpenedBomHeadersStore openedBomHeadersStore,
             ProductsStore productsStore,
-            MeasurementMapDictionaryListWindowFactory measurementMapDictionaryListWindowFactory)
+            MeasurementMapDictionaryListWindowFactory measurementMapDictionaryListWindowFactory,
+            RepairMethodToItemListWindowFactory repairMethodToItemListWindowFactory,
+            RepairMethodListWindowFactory repairMethodListWindowFactory,
+            IChangesFinalDecisionReport changesFinalDecisionReport,
+            IGetItemInfoByAllProductsReport getItemInfoByAllProductsReport,
+            ISummaryByOrdersReport summaryByOrdersReport)
         {
             _bomHeaderSubscribersStore = bomHeaderSubscribersStore;
             _openedBomHeadersStore = openedBomHeadersStore;
@@ -164,9 +172,9 @@ namespace DefectListWpfControl.DefectList.ViewModels
             _bomHeadersView = CollectionViewSource.GetDefaultView(_bomHeaderViewModels);
 
             var user = Thread.CurrentPrincipal.Identity as CustomIdentity;
-            SummaryByOrdersReportCommand = new SummaryByOrdersReportCommand(bomHeadersStore, bomItemsStore, productsStore, user.Name);
-            OpenChangesFinalDecisionReportFormCommand = new OpenChangesFinalDecisionReportFormCommand(bomItemsStore, productsStore, user.Name);
-            GetItemInfoByAllProductsReportCommand = new GetItemInfoByAllProductsReportCommand(bomHeadersStore, bomItemsStore, productsStore, user.Name);
+            SummaryByOrdersReportCommand = new SummaryByOrdersReportCommand(bomHeadersStore, bomItemsStore, productsStore, summaryByOrdersReport, user.Name);
+            OpenChangesFinalDecisionReportFormCommand = new OpenChangesFinalDecisionReportFormCommand(bomItemsStore, productsStore, changesFinalDecisionReport, user.Name);
+            GetItemInfoByAllProductsReportCommand = new GetItemInfoByAllProductsReportCommand(bomHeadersStore, bomItemsStore, productsStore, getItemInfoByAllProductsReport, user.Name);
 
             LoadBomHeadersCommand = new LoadBomHeadersCommand(this, _bomHeadersStore);
             LoadBomHeaderSubscribesCommand = new LoadBomHeaderSubscribesCommand(_bomHeaderSubscribersStore);
@@ -181,6 +189,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
             ExecuteDoubleClickOnBomHeaderCommand = new ExecuteDoubleClickOnBomHeaderCommand(_openedBomHeadersStore);
             FilterSettingsCommand = new OpenFilterSettingsCommand(this, _bomHeadersStore);
             OpenMeasurementMapDictionaryListWindowCommand = new OpenMeasurementMapDictionaryListWindowCommand(measurementMapDictionaryListWindowFactory);
+            OpenRepairMethodToItemListWindowCommand = new OpenRepairMethodToItemListWindowCommand(repairMethodToItemListWindowFactory);
+            OpenRepairMethodListWindowCommand = new OpenRepairMethodListWindowCommand(repairMethodListWindowFactory);
 
             _selectedBomHeaderStore.SelectedBomHeaderChanged += SelectedBomHeaderStore_SelectedBomHeaderChanged;
             _openedBomHeadersStore.RequestOnLoadBomHeaders += Request_LoadBomHeaders;
@@ -205,7 +215,12 @@ namespace DefectListWpfControl.DefectList.ViewModels
             RootItemsStore rootItemsStore,
             OpenedBomHeadersStore openedBomHeadersStore,
             ProductsStore productsStore,
-            MeasurementMapDictionaryListWindowFactory measurementMapDictionaryListWindowFactory)
+            MeasurementMapDictionaryListWindowFactory measurementMapDictionaryListWindowFactory,
+            RepairMethodToItemListWindowFactory repairMethodToItemListWindowFactory,
+            RepairMethodListWindowFactory repairMethodListWindowFactory,
+            IChangesFinalDecisionReport changesFinalDecisionReport,
+            IGetItemInfoByAllProductsReport getItemInfoByAllProductsReport,
+            ISummaryByOrdersReport summaryByOrdersReport)
         {
             var viewModel = new DefectListHeaderViewModel(
                 bomHeadersStore,
@@ -215,7 +230,12 @@ namespace DefectListWpfControl.DefectList.ViewModels
                 rootItemsStore,
                 openedBomHeadersStore,
                 productsStore,
-                measurementMapDictionaryListWindowFactory);
+                measurementMapDictionaryListWindowFactory,
+                repairMethodToItemListWindowFactory,
+                repairMethodListWindowFactory,
+                changesFinalDecisionReport,
+                getItemInfoByAllProductsReport,
+                summaryByOrdersReport);
             viewModel.LoadBomHeadersCommand.Execute(null);
             return viewModel;
         }

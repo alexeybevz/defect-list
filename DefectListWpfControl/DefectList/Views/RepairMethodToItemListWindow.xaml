@@ -1,0 +1,48 @@
+<Window x:Class="DefectListWpfControl.DefectList.Views.RepairMethodToItemListWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:viewModels="clr-namespace:DefectListWpfControl.DefectList.ViewModels"
+        mc:Ignorable="d"
+        Title="Привязки рекомендации РКД к ДСЕ"
+        Height="500"
+        Width="900"
+        WindowStartupLocation="CenterOwner"
+        d:DataContext="{d:DesignInstance d:Type=viewModels:RepairMethodToItemListViewModel}">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0 0 0 8">
+            <Button Content="Создать" Command="{Binding CreateCommand}" Style="{StaticResource SecondaryButton}" Margin="0 0 8 0" />
+            <Button Content="Редактировать" Command="{Binding EditCommand}" Style="{StaticResource SecondaryButton}" Margin="0 0 8 0" />
+            <Button Content="Удалить" Command="{Binding DeleteCommand}" Style="{StaticResource SecondaryButton}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Margin="0 0 0 8">
+            <TextBlock Text="Загрузка..."
+                       Visibility="{Binding IsLoading, Converter={StaticResource BooleanToVisibilityConverter}}"
+                       Foreground="Gray"
+                       FontStyle="Italic" />
+            <TextBlock Text="{Binding ErrorMessage}"
+                       Visibility="{Binding HasErrorMessage, Converter={StaticResource BooleanToVisibilityConverter}}"
+                       Style="{StaticResource ErrorMessage}"
+                       TextWrapping="Wrap" />
+        </StackPanel>
+
+        <DataGrid Grid.Row="2" ItemsSource="{Binding ItemsView}" SelectedItem="{Binding SelectedItem, Mode=TwoWay}" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" SelectionUnit="FullRow" IsSynchronizedWithCurrentItem="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="60" />
+                <DataGridTextColumn Header="Ремонтное изделие" Binding="{Binding RootItemName}" Width="160" />
+                <DataGridTextColumn Header="Сборочная единица" Binding="{Binding ParentItem}" Width="160" />
+                <DataGridTextColumn Header="ДСЕ" Binding="{Binding ChildItem}" Width="160" />
+                <DataGridTextColumn Header="Рекомендация РКД" Binding="{Binding RepairMethodName}" Width="*" />
+                <DataGridTextColumn Header="Дата создания" Binding="{Binding CreateDate, StringFormat={}{0:dd.MM.yyyy HH:mm:ss}}" Width="160" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

@@ -98,6 +98,11 @@
     <Compile Include="Commands\CreateMeasurementMapDictionaryCommand.cs" />
     <Compile Include="Commands\CreateMeasurementMapDictionaryItemCommand.cs" />
     <Compile Include="Commands\CreateMeasurementMapDictionaryVersionCommand.cs" />
+    <Compile Include="Commands\CreateRepairMethodCommand.cs" />
+    <Compile Include="Commands\CreateRepairMethodToItemCommand.cs" />
+    <Compile Include="Commands\ReplaceRepairMethodToItemBindingsCommand.cs" />
+    <Compile Include="Commands\DeleteRepairMethodCommand.cs" />
+    <Compile Include="Commands\DeleteRepairMethodToItemCommand.cs" />
     <Compile Include="Commands\UpdateMeasurementMapDictionaryCommand.cs" />
     <Compile Include="Commands\CreateNotificationEventSubscriberCommand.cs" />
     <Compile Include="Commands\CreateRootItemCommand.cs" />
@@ -155,6 +160,8 @@
     <Compile Include="Queries\GetAllMeasurementMapItemLogsQuery.cs" />
     <Compile Include="Queries\GetAllNotificationDispatchesQuery.cs" />
     <Compile Include="Queries\GetAllNotificationEventSubscribersQuery.cs" />
+    <Compile Include="Queries\GetAllRepairMethodsQuery.cs" />
+    <Compile Include="Queries\GetAllRepairMethodToItemQuery.cs" />
     <Compile Include="Queries\GetAllRootItemsQuery.cs" />
     <Compile Include="Queries\GetAllStateDetalsQuery.cs" />
     <Compile Include="Queries\GetLookupItemsQuery.cs" />

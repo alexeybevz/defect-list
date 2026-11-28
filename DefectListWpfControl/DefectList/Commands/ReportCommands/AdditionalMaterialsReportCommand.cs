@@ -13,11 +13,16 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
     {
         private readonly DefectListItemViewModel _bomItemViewModel;
         private readonly BomItemsStore _bomItemsStore;
+        private readonly IAuxiliaryMaterialsReport _auxiliaryMaterialsReport;
 
-        public AdditionalMaterialsReportCommand(DefectListItemViewModel bomItemViewModel, BomItemsStore bomItemsStore)
+        public AdditionalMaterialsReportCommand(
+            DefectListItemViewModel bomItemViewModel,
+            BomItemsStore bomItemsStore,
+            IAuxiliaryMaterialsReport auxiliaryMaterialsReport)
         {
             _bomItemViewModel = bomItemViewModel;
             _bomItemsStore = bomItemsStore;
+            _auxiliaryMaterialsReport = auxiliaryMaterialsReport;
         }
 
         public override async Task ExecuteAsync(object parameter = null)
@@ -26,8 +31,7 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
             {
                 var bomItems = (await _bomItemsStore.GetBomItemIsShowedView(_bomItemViewModel.BomHeader.BomId)).ToList();
 
-                var reportBuilder = DefectListIocKernel.Get<IAuxiliaryMaterialsReport>();
-                var isReportCreated = await reportBuilder.CreateAsync(_bomItemViewModel.BomHeader, bomItems, _bomItemViewModel.UserIdentity.Name);
+                var isReportCreated = await _auxiliaryMaterialsReport.CreateAsync(_bomItemViewModel.BomHeader, bomItems, _bomItemViewModel.UserIdentity.Name);
 
                 if (isReportCreated)
                     MessageBox.Show("Отчет сформирован.");

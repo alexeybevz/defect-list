@@ -13,11 +13,16 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
     {
         private readonly DefectListItemViewModel _bomItemViewModel;
         private readonly BomItemsStore _bomItemsStore;
+        private readonly IDefectListItemsChangesReport _defectListItemsChangesReport;
 
-        public DefectListItemsChangesReportCommand(DefectListItemViewModel bomItemViewModel, BomItemsStore bomItemsStore)
+        public DefectListItemsChangesReportCommand(
+            DefectListItemViewModel bomItemViewModel,
+            BomItemsStore bomItemsStore,
+            IDefectListItemsChangesReport defectListItemsChangesReport)
         {
             _bomItemViewModel = bomItemViewModel;
             _bomItemsStore = bomItemsStore;
+            _defectListItemsChangesReport = defectListItemsChangesReport;
         }
 
         public override async Task ExecuteAsync(object parameter = null)
@@ -28,8 +33,7 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
                 var bomItems = await _bomItemsStore.GetBomItemIsShowedView(bomHeader.BomId);
                 var bomItemLogs = await _bomItemsStore.GetBomItemLogs(bomHeader.BomId);
 
-                var report = DefectListIocKernel.Get<IDefectListItemsChangesReport>();
-                var isReportCreated = await report.CreateAsync(bomHeader, bomItems.ToList(), bomItemLogs.ToList(), _bomItemViewModel.UserIdentity.Name);
+                var isReportCreated = await _defectListItemsChangesReport.CreateAsync(bomHeader, bomItems.ToList(), bomItemLogs.ToList(), _bomItemViewModel.UserIdentity.Name);
 
                 if (isReportCreated)
                     MessageBox.Show("Отчет сформирован.");

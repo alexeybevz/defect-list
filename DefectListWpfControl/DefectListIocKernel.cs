@@ -12,6 +12,13 @@ namespace DefectListWpfControl
             return _kernel.Get<T>();
         }
 
+        public static T Get<T>(string name)
+        {
+            return _kernel.Get<T>(name);
+        }
+
+        // NOTE: named bindings are not supported here intentionally.
+
         public static void Initialize(params INinjectModule[] modules)
         {
             if (_kernel == null)

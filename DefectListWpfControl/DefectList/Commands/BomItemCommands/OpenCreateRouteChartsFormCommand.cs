@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using DefectListWpfControl.DefectList.Factories;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.ViewModels;
 using DefectListWpfControl.DefectList.Views;
@@ -12,10 +13,14 @@ namespace DefectListWpfControl.DefectList.Commands.BomItemCommands
     public class OpenCreateRouteChartsFormCommand : AsyncCommandBase
     {
         private readonly DefectListItemViewModel _bomItemViewModel;
+        private readonly ConsolidateBomItemsWindowFactory _consolidateBomItemsWindowFactory;
 
-        public OpenCreateRouteChartsFormCommand(DefectListItemViewModel bomItemViewModel)
+        public OpenCreateRouteChartsFormCommand(
+            DefectListItemViewModel bomItemViewModel,
+            ConsolidateBomItemsWindowFactory consolidateBomItemsWindowFactory)
         {
             _bomItemViewModel = bomItemViewModel;
+            _consolidateBomItemsWindowFactory = consolidateBomItemsWindowFactory;
         }
 
         public override async Task ExecuteAsync(object parameter = null)
@@ -28,8 +33,9 @@ namespace DefectListWpfControl.DefectList.Commands.BomItemCommands
                     .OrderBy(x => x.Detal)
                     .ToList();
 
-                var form = await ConsolidateBomItemsWindow.CreateAsync(_bomItemViewModel.BomHeader, selectedBomItems);
+                var form = await _consolidateBomItemsWindowFactory.CreateAsync(_bomItemViewModel.BomHeader, selectedBomItems);
                 form.ShowDialog();
+
                 _bomItemViewModel.LoadBomItemsCommand?.Execute();
             }
             catch (Exception e)

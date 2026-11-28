@@ -72,6 +72,7 @@ CREATE TABLE MapBomItemToRouteChart (
 	ProductId int,
 	CodeLsf82 int,
 	Detal nvarchar(50),
+	BomHeaderStartType nvarchar(50),
 	CONSTRAINT PK__MapBomIt__430C1DA37CFB18A8 PRIMARY KEY (BomItemId,RouteChart_Number)
 );
 

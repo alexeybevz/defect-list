@@ -3,8 +3,10 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Threading;
 using System.Windows.Data;
+using DefectListDomain.CreatingReports;
 using DefectListDomain.Models;
 using DefectListWpfControl.DefectList.Commands.MeasurementMapCommands;
+using DefectListWpfControl.DefectList.Commands.ReportCommands;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.ViewModelImplement;
 using ReporterDomain.Auth;
@@ -56,7 +58,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
         public MeasurementMapViewModel(
             DefectListItemViewModel defectListItemViewModel,
             MeasurementMapStore store,
-            SelectedBomItemStore selectedBomItemStore)
+            SelectedBomItemStore selectedBomItemStore,
+            IMeasurementMapReport measurementMapReport)
         {
             _measurementMapStore = store;
             _selectedBomItemStore = selectedBomItemStore;
@@ -69,7 +72,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
 
             LoadMapCommand = new LoadMeasurementMapCommand(LoadingStateViewModel, _measurementMapStore, selectedBomItemStore);
             CreateMapCommand = new CreateMeasurementMapCommand(this, defectListItemViewModel, _measurementMapStore, selectedBomItemStore);
-            ExportMapCommand = new ExportMeasurementMapCommand(defectListItemViewModel, _measurementMapStore, selectedBomItemStore);
+            ExportMapCommand = new ExportMeasurementMapCommand(defectListItemViewModel, _measurementMapStore, selectedBomItemStore, measurementMapReport);
             OpenEditFormMapCommand = new OpenMeasurementMapEditFormCommand(this, defectListItemViewModel);
             SaveItemsCommand = new SaveMeasurementMapItemsCommand(this, _measurementMapStore, defectListItemViewModel);
             OpenFormSketchViewCommand = new OpenFormSketchViewCommand(_measurementMapStore, selectedBomItemStore);

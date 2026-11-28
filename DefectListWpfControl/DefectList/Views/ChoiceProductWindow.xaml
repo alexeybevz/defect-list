@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:DefectListWpfControl.DefectList.Views"
         xmlns:components="clr-namespace:DefectListWpfControl.DefectList.Components"
         mc:Ignorable="d"
-        Title="Выбор номенклатуры" Height="500" Width="500" WindowStartupLocation="CenterScreen">
+        Title="Выбор номенклатуры" Height="500" Width="500" WindowStartupLocation="CenterOwner">
     <Window.Resources>
         <Style TargetType="TextBlock">
             <Setter Property="FontSize"

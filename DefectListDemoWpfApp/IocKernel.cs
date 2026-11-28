@@ -12,6 +12,11 @@ namespace DefectListDemoWpfApp
             return _kernel.Get<T>();
         }
 
+        public static T Get<T>(string name)
+        {
+            return _kernel.Get<T>(name);
+        }
+
         public static void Initialize(params INinjectModule[] modules)
         {
             if (_kernel == null)

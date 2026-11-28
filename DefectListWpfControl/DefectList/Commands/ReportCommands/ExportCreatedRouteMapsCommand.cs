@@ -15,12 +15,17 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
     {
         private readonly ConsolidateBomItemsViewModel _consolidateBomItemsViewModel;
         private readonly IGetAllRouteMapDtoQuery _getAllRouteMapDtoQuery;
+        private readonly IExportCreatedRouteMapsReport _exportCreatedRouteMapsReport;
         private readonly CustomIdentity _user;
 
-        public ExportCreatedRouteMapsCommand(ConsolidateBomItemsViewModel consolidateBomItemsViewModel, IGetAllRouteMapDtoQuery getAllRouteMapDtoQuery)
+        public ExportCreatedRouteMapsCommand(
+            ConsolidateBomItemsViewModel consolidateBomItemsViewModel,
+            IGetAllRouteMapDtoQuery getAllRouteMapDtoQuery,
+            IExportCreatedRouteMapsReport exportCreatedRouteMapsReport)
         {
             _consolidateBomItemsViewModel = consolidateBomItemsViewModel;
             _getAllRouteMapDtoQuery = getAllRouteMapDtoQuery;
+            _exportCreatedRouteMapsReport = exportCreatedRouteMapsReport;
             _user = Thread.CurrentPrincipal.Identity as CustomIdentity;
         }
 
@@ -47,8 +52,7 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
                     return;
                 }
 
-                var report = DefectListIocKernel.Get<IExportCreatedRouteMapsReport>();
-                await report.CreateAsync(_consolidateBomItemsViewModel.BomHeader, routeMapDtos, _user.Name);
+                await _exportCreatedRouteMapsReport.CreateAsync(_consolidateBomItemsViewModel.BomHeader, routeMapDtos, _user.Name);
             }
             catch (Exception e)
             {

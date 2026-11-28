@@ -16,13 +16,20 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
         private readonly BomHeadersStore _bomHeaderStore;
         private readonly BomItemsStore _bomItemsStore;
         private readonly ProductsStore _productsStore;
+        private readonly ISummaryByOrdersReport _summaryByOrdersReport;
         private readonly string _userName;
 
-        public SummaryByOrdersReportCommand(BomHeadersStore bomHeaderStore, BomItemsStore bomItemsStore, ProductsStore productsStore, string userName)
+        public SummaryByOrdersReportCommand(
+            BomHeadersStore bomHeaderStore,
+            BomItemsStore bomItemsStore,
+            ProductsStore productsStore,
+            ISummaryByOrdersReport summaryByOrdersReport,
+            string userName)
         {
             _bomHeaderStore = bomHeaderStore;
             _bomItemsStore = bomItemsStore;
             _productsStore = productsStore;
+            _summaryByOrdersReport = summaryByOrdersReport;
             _userName = userName;
         }
 
@@ -61,8 +68,7 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
 
                 var productsDistinctShopEntries = await _productsStore.GetAllDistinctShopEntries();
 
-                var report = DefectListIocKernel.Get<ISummaryByOrdersReport>();
-                var isReportCreated = await report.CreateAsync(bomHeaders, itemsAll, products, productsDistinctShopEntries, _userName);
+                var isReportCreated = await _summaryByOrdersReport.CreateAsync(bomHeaders, itemsAll, products, productsDistinctShopEntries, _userName);
 
                 if (isReportCreated)
                     MessageBox.Show("Отчет сформирован.");

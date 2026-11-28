@@ -86,7 +86,8 @@ namespace DefectListWpfControl.DefectList.Commands.BomItemCommands
                             ProductId = obj.ProductId,
                             CodeLsf82 = obj.CodeLsf82,
                             Detal = obj.TargetDetal,
-                            CreatedBy = _user.Name
+                            CreatedBy = _user.Name,
+                            BomHeaderStartType = x.BomHeaderStartType
                         });
                     }
                 }
@@ -102,7 +103,8 @@ namespace DefectListWpfControl.DefectList.Commands.BomItemCommands
                         ProductId = obj.ProductId,
                         CodeLsf82 = obj.CodeLsf82,
                         Detal = obj.TargetDetal,
-                        CreatedBy = _user.Name
+                        CreatedBy = _user.Name,
+                        BomHeaderStartType = x.BomHeaderStartType
                     });
                 }
 
@@ -141,11 +143,22 @@ namespace DefectListWpfControl.DefectList.Commands.BomItemCommands
                     IsWorkNeed = x.IsWorkNeed,
                     TypeProg = "DEFECT_LIST",
                     PartyComment = x.PartyComment,
-                    SerialNumber = string.Join(",", x.BomItems.Select(b => b.SerialNumber).ToList())
+                    SerialNumber = string.Join(",", x.BomItems.Select(b => b.SerialNumber).ToList()),
+                    BomHeaderStartType = GetBomHeaderStartType(x.TargetDetals)
                 });
             }
 
             return result;
+        }
+
+        private string GetBomHeaderStartType(string detals)
+        {
+            string[] suffixes = {"Р", "Р1", "Р2", "В", "В1", "В2"};
+
+            var detalsUpper = detals?.ToUpper() ?? string.Empty;
+            var isValid = suffixes.Any(s => detalsUpper.EndsWith(s, StringComparison.Ordinal));
+
+            return _consolidateBomItemsViewModel.BomHeader.HeaderType == "Восстановленное" && isValid ? "Восстановленное" : null;
         }
     }
 }

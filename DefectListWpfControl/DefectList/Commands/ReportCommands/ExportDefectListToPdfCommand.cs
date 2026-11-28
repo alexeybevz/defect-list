@@ -15,13 +15,20 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
     {
         private readonly DefectListItemViewModel _bomItemViewModel;
         private readonly BomItemsStore _bomItemsStore;
+        private readonly IDefectListItemsReport _defectListItemsReport;
         private readonly bool _isUseFinalDecision;
         private readonly Func<BomItem, bool> _filterBomItems;
 
-        public ExportDefectListToPdfCommand(DefectListItemViewModel bomItemViewModel, BomItemsStore bomItemsStore, bool isUseFinalDecision, Func<BomItem, bool> filterBomItems = null)
+        public ExportDefectListToPdfCommand(
+            DefectListItemViewModel bomItemViewModel,
+            BomItemsStore bomItemsStore,
+            IDefectListItemsReport defectListItemsReport,
+            bool isUseFinalDecision,
+            Func<BomItem, bool> filterBomItems = null)
         {
             _bomItemViewModel = bomItemViewModel;
             _bomItemsStore = bomItemsStore;
+            _defectListItemsReport = defectListItemsReport;
             _isUseFinalDecision = isUseFinalDecision;
             _filterBomItems = filterBomItems;
         }
@@ -48,8 +55,7 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
                     BomItems = bomItems
                 };
 
-                var report = DefectListIocKernel.Get<IDefectListItemsReport>();
-                var isReportCreated = await report.CreateAsync(
+                var isReportCreated = await _defectListItemsReport.CreateAsync(
                     _bomItemViewModel.BomHeader,
                     parm,
                     _bomItemViewModel.UserIdentity.Name);

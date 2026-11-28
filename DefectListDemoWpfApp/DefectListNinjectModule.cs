@@ -59,6 +59,17 @@ namespace DefectListDemoWpfApp
             Bind<IDeleteRootItemCommand>().To<DeleteRootItemCommand>().InTransientScope();
             Bind<RootItemsStore>().ToSelf().InTransientScope();
 
+            Bind<IGetAllRepairMethodsQuery>().To<GetAllRepairMethodsQuery>().InTransientScope();
+            Bind<ICreateRepairMethodCommand>().To<CreateRepairMethodCommand>().InTransientScope();
+            Bind<IDeleteRepairMethodCommand>().To<DeleteRepairMethodCommand>().InTransientScope();
+            Bind<RepairMethodStore>().ToSelf().InTransientScope();
+
+            Bind<IGetAllRepairMethodToItemQuery>().To<GetAllRepairMethodToItemQuery>().InTransientScope();
+            Bind<ICreateRepairMethodToItemCommand>().To<CreateRepairMethodToItemCommand>().InTransientScope();
+            Bind<IReplaceRepairMethodToItemBindingsCommand>().To<ReplaceRepairMethodToItemBindingsCommand>().InTransientScope();
+            Bind<IDeleteRepairMethodToItemCommand>().To<DeleteRepairMethodToItemCommand>().InTransientScope();
+            Bind<RepairMethodToItemStore>().ToSelf().InTransientScope();
+
             Bind<IGetAllBomItemsByBomHeaderQuery>().To<GetAllBomItemsByBomHeaderQuery>().InTransientScope();
             Bind<IGetBomViewService>().To<GetBomViewService>().InTransientScope();
             Bind<IGetAllBomItemLogsQuery>().To<GetAllBomItemLogsQuery>().InTransientScope();
@@ -214,6 +225,9 @@ namespace DefectListDemoWpfApp
             {
                 DataContext = ctx.Kernel.Get<DefectListItemViewModel>()
             }).InTransientScope();
+
+            Bind<ConsolidateBomItemsWindowFactory>().ToSelf().InTransientScope();
+            Bind<RepairMethodToItemListWindowFactory>().ToSelf().InTransientScope();
         }
 
         private void BindExternalData()
@@ -259,7 +273,12 @@ namespace DefectListDemoWpfApp
                 ctx.Kernel.Get<RootItemsStore>(),
                 ctx.Kernel.Get<OpenedBomHeadersStore>(),
                 ctx.Kernel.Get<ProductsStore>(),
-                ctx.Kernel.Get<MeasurementMapDictionaryListWindowFactory>()
+                ctx.Kernel.Get<MeasurementMapDictionaryListWindowFactory>(),
+                ctx.Kernel.Get<RepairMethodToItemListWindowFactory>(),
+                ctx.Kernel.Get<RepairMethodListWindowFactory>(),
+                ctx.Kernel.Get<IChangesFinalDecisionReport>(),
+                ctx.Kernel.Get<IGetItemInfoByAllProductsReport>(),
+                ctx.Kernel.Get<ISummaryByOrdersReport>()
             );
         }
 
@@ -276,7 +295,16 @@ namespace DefectListDemoWpfApp
                 ctx.Kernel.Get<ISaveBomItemCommand>(),
                 ctx.Kernel.Get<IBomItemsValidator>(),
                 ctx.Kernel.Get<MeasurementMapStore>(),
-                ctx.Kernel.Get<IMeasurementMapItemPresenterService>()
+                ctx.Kernel.Get<IMeasurementMapItemPresenterService>(),
+                ctx.Kernel.Get<IMeasurementMapReport>(),
+                ctx.Kernel.Get<IAuxiliaryMaterialsReport>(),
+                ctx.Kernel.Get<IDefectListItemsChangesReport>(),
+                ctx.Kernel.Get<IDefectListItemsReclamationReport>(),
+                ctx.Kernel.Get<IDefectListAllItemsReport>(),
+                ctx.Kernel.Get<IDefectListItemsReport>(),
+                ctx.Kernel.Get<IDefectListPurchaseItemsReport>(),
+                ctx.Kernel.Get<IDefectListScrapItemsReport>(),
+                ctx.Kernel.Get<ConsolidateBomItemsWindowFactory>()
             );
         }
     }

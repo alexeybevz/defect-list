@@ -60,6 +60,8 @@
                 <MenuItem Header="Справочники"
                           Visibility="{Binding Path=IsVisibleAction, Converter={StaticResource BooleanToVisibilityConverter}}">
                     <MenuItem Header="Шаблоны карт измерения (КИ)" Command="{Binding OpenMeasurementMapDictionaryListWindowCommand}" />
+                    <MenuItem Header="Привязка рекомендации РКД к ДСЕ" Command="{Binding OpenRepairMethodToItemListWindowCommand}" />
+                    <MenuItem Header="Рекомендации РКД" Command="{Binding OpenRepairMethodListWindowCommand}" />
                 </MenuItem>
             </Menu>
         </Grid>

@@ -219,6 +219,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
         public List<string> PossibleHeaderTypes => new List<string>()
         {
             "Ремонт",
+            "Восстановленное",
             "Рекламация"
         };
 

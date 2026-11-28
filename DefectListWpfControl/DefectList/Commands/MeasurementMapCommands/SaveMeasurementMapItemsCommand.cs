@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Navigation;
 using DefectListDomain.Exceptions;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.ViewModels;
@@ -84,10 +85,18 @@ namespace DefectListWpfControl.DefectList.Commands.MeasurementMapCommands
             foreach (var delta in deltas)
             {
                 bomItem.Defect = delta.IsPresent
-                    ? AddDefectName(bomItem.Defect, delta.PossibleDefectName)
-                    : RemoveDefectName(bomItem.Defect, delta.PossibleDefectName);
+                    ? AddDefectName(bomItem.Defect, LowerFirstChar(delta.PossibleDefectName))
+                    : RemoveDefectName(bomItem.Defect, LowerFirstChar(delta.PossibleDefectName));
                 bomItem.Decision = "ремонт";
             }
+        }
+
+        public static string LowerFirstChar(string input)
+        {
+            if (string.IsNullOrEmpty(input))
+                return input;
+
+            return char.ToLowerInvariant(input[0]) + input.Substring(1);
         }
 
         private string RemoveDefectName(string currentBomItemDefect, string possibleDefectName)
@@ -99,7 +108,7 @@ namespace DefectListWpfControl.DefectList.Commands.MeasurementMapCommands
             if (currentBomItemDefect.StartsWith(possibleDefectName))
                 return currentBomItemDefect.Remove(0, possibleDefectName.Length + 2);
 
-            int pos = currentBomItemDefect.IndexOf(possibleDefectName, StringComparison.Ordinal);
+            int pos = currentBomItemDefect.IndexOf(possibleDefectName, StringComparison.OrdinalIgnoreCase);
             return pos >= 2
                 ? currentBomItemDefect.Remove(pos - 2, possibleDefectName.Length + 2)
                 : currentBomItemDefect;

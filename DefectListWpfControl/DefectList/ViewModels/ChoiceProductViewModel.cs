@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -107,8 +108,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
         public bool CanSubmit => SelectedProduct != null;
 
         public ICommand LoadProductsCommand { get; }
-        public ICommand ProductDoubleClickCommand { get; }
-        public ICommand ChoiceProductCommand { get; }
+        public ICommand ProductDoubleClickCommand { get; private set; }
+        public ICommand ChoiceProductCommand { get; private set; }
 
         public delegate void ProductSelect(ProductDto product);
         public event ProductSelect ProductSelected;
@@ -119,9 +120,21 @@ namespace DefectListWpfControl.DefectList.ViewModels
         private ChoiceProductViewModel(ProductsStore productsStore)
         {
             LoadProductsCommand = new LoadProductsCommand(this, productsStore);
+            InitializeSelectionCommand();
+        }
+
+        private ChoiceProductViewModel(IEnumerable<ProductDto> products)
+        {
+            InitializeSelectionCommand();
+            Products = new ObservableCollection<ProductDto>(products);
+        }
+
+        private void InitializeSelectionCommand()
+        {
             ProductDoubleClickCommand = new DelegateCommand(obj =>
             {
-                ProductSelected?.Invoke(SelectedProduct.Product);
+                if (SelectedProduct != null)
+                    ProductSelected?.Invoke(SelectedProduct.Product);
             });
             ChoiceProductCommand = ProductDoubleClickCommand;
         }
@@ -131,6 +144,17 @@ namespace DefectListWpfControl.DefectList.ViewModels
             var vm = new ChoiceProductViewModel(productsStore);
             vm.LoadProductsCommand?.Execute(null);
             return vm;
+        }
+
+        public static ChoiceProductViewModel CreateForLoadedProducts(ProductsStore productsStore)
+        {
+            return new ChoiceProductViewModel(productsStore.LoadedDesignSpecifications);
+        }
+
+        public void ResetSelection()
+        {
+            FilterText = string.Empty;
+            SelectedProduct = null;
         }
 
         private bool FilterProducts(object obj)

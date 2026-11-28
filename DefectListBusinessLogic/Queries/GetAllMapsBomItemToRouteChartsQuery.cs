@@ -27,6 +27,7 @@ namespace DefectListBusinessLogic.Queries
                                 , m.Detal
                                 , m.ProductId
                                 , m.CodeLsf82
+                                , m.BomHeaderStartType
                               FROM dbo.MapBomItemToRouteChart m
                               LEFT JOIN dbo.Users u ON u.Login = m.CreatedBy";
 
@@ -49,6 +50,7 @@ namespace DefectListBusinessLogic.Queries
                                 , m.Detal
                                 , m.ProductId
                                 , m.CodeLsf82
+                                , m.BomHeaderStartType
                               FROM dbo.MapBomItemToRouteChart m
                               LEFT JOIN dbo.Users u ON u.Login = m.CreatedBy
                               WHERE BomItemId = @BomItemId";
@@ -72,6 +74,7 @@ namespace DefectListBusinessLogic.Queries
 	                            , mpc.Detal
 	                            , mpc.ProductId
 	                            , mpc.CodeLsf82
+	                            , mpc.BomHeaderStartType
                             FROM MapBomItemToRouteChart mp
                             LEFT JOIN BomItem bi ON bi.ParentId = mp.BomItemId
                             INNER JOIN MapBomItemToRouteChart mpc ON mpc.BomItemId = bi.Id

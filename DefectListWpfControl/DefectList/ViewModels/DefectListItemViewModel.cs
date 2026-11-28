@@ -12,10 +12,12 @@ using System.Windows.Input;
 using System.Windows.Media;
 using DefectListBusinessLogic;
 using DefectListDomain.Commands;
+using DefectListDomain.CreatingReports;
 using DefectListDomain.Models;
 using DefectListDomain.Services;
 using DefectListWpfControl.DefectList.Commands.BomItemCommands;
 using DefectListWpfControl.DefectList.Commands.ReportCommands;
+using DefectListWpfControl.DefectList.Factories;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.ViewModelImplement;
 using ReporterDomain.Auth;
@@ -346,7 +348,16 @@ namespace DefectListWpfControl.DefectList.ViewModels
             ISaveBomItemCommand saveBomItemCommand,
             IBomItemsValidator bomItemsValidator,
             MeasurementMapStore measurementMapStore,
-            IMeasurementMapItemPresenterService measurementMapItemPresenterService)
+            IMeasurementMapItemPresenterService measurementMapItemPresenterService,
+            IMeasurementMapReport measurementMapReport,
+            IAuxiliaryMaterialsReport auxiliaryMaterialsReport,
+            IDefectListItemsChangesReport defectListItemsChangesReport,
+            IDefectListItemsReclamationReport defectListItemsReclamationReport,
+            IDefectListAllItemsReport defectListAllItemsReport,
+            IDefectListItemsReport defectListItemsReport,
+            IDefectListPurchaseItemsReport defectListPurchaseItemsReport,
+            IDefectListScrapItemsReport defectListScrapItemsReport,
+            ConsolidateBomItemsWindowFactory consolidateBomItemsWindowFactory)
         {
             _bomItemViewModels = new ObservableCollection<BomItemViewModel>();
             _bomItemsView = CollectionViewSource.GetDefaultView(_bomItemViewModels);
@@ -362,8 +373,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
             BomItemsFilterByDetalTypViewModel = new BomItemsFilterByDetalTypViewModel(this);
             Detals = new ObservableCollection<string>(new List<string>());
             PossibleDecisions = new ObservableCollection<string>(new List<string>());
-            MeasurementMapViewModel = new MeasurementMapViewModel(this, _measurementMapStore, _selectedBomItemStore);
-            MeasurementMapReadOnlyViewModel = new MeasurementMapReadOnlyViewModel(this, _measurementMapStore, _selectedBomItemStore, measurementMapItemPresenterService);
+            MeasurementMapViewModel = new MeasurementMapViewModel(this, _measurementMapStore, _selectedBomItemStore, measurementMapReport);
+            MeasurementMapReadOnlyViewModel = new MeasurementMapReadOnlyViewModel(this, _measurementMapStore, _selectedBomItemStore, measurementMapItemPresenterService, measurementMapReport);
 
             SetReadOnlyFieldsPermissions();
 
@@ -372,17 +383,17 @@ namespace DefectListWpfControl.DefectList.ViewModels
             IsCanEditBomAction = PermissionsStore.IsSuperUser;
             SelectedFilteredColumn = FilteredColumns[0];
 
-            ExportDefectListWithFinalDecisionToPdfCommand = new ExportDefectListToPdfCommand(this, _bomItemsStore, true);
-            ExportDefectListWithInitialDecisionToPdfCommand = new ExportDefectListToPdfCommand(this, _bomItemsStore, false);
-            ExportAssemblyWithFinalDecisionToPdfCommand = new ExportDefectListToPdfCommand(this, _bomItemsStore, true, FilterByStructureNumber());
-            ExportAssemblyWithInitialDecisionToPdfCommand = new ExportDefectListToPdfCommand(this, _bomItemsStore, false, FilterByStructureNumber());
-            ExportDefectListToExcelCommand = new ExportDefectListToExcelCommand(this, _bomItemsStore);
-            ExportDefectListReclamationToPdfCommand = new ExportDefectListReclamationToPdfCommand(this, _bomItemsStore, model => model.IsSelected);
-            ExportAssemblyReclamationToPdfCommand = new ExportDefectListReclamationToPdfCommand(this, _bomItemsStore, FilterByStructureNumber());
-            PurchaseItemsReportCommand = new PurchaseItemsReportCommand(this, _bomItemsStore, bomHeadersStore);
-            ScrapItemsReportCommand = new ScrapItemsReportCommand(this, _bomItemsStore);
-            DefectListItemsChangesReportCommand = new DefectListItemsChangesReportCommand(this, _bomItemsStore);
-            AdditionalMaterialsReportCommand = new AdditionalMaterialsReportCommand(this, _bomItemsStore);
+            ExportDefectListWithFinalDecisionToPdfCommand = new ExportDefectListToPdfCommand(this, _bomItemsStore, defectListItemsReport, true);
+            ExportDefectListWithInitialDecisionToPdfCommand = new ExportDefectListToPdfCommand(this, _bomItemsStore, defectListItemsReport, false);
+            ExportAssemblyWithFinalDecisionToPdfCommand = new ExportDefectListToPdfCommand(this, _bomItemsStore, defectListItemsReport, true, FilterByStructureNumber());
+            ExportAssemblyWithInitialDecisionToPdfCommand = new ExportDefectListToPdfCommand(this, _bomItemsStore, defectListItemsReport, false, FilterByStructureNumber());
+            ExportDefectListToExcelCommand = new ExportDefectListToExcelCommand(this, _bomItemsStore, defectListAllItemsReport);
+            ExportDefectListReclamationToPdfCommand = new ExportDefectListReclamationToPdfCommand(this, _bomItemsStore, defectListItemsReclamationReport, model => model.IsSelected);
+            ExportAssemblyReclamationToPdfCommand = new ExportDefectListReclamationToPdfCommand(this, _bomItemsStore, defectListItemsReclamationReport, FilterByStructureNumber());
+            PurchaseItemsReportCommand = new PurchaseItemsReportCommand(this, _bomItemsStore, bomHeadersStore, defectListPurchaseItemsReport);
+            ScrapItemsReportCommand = new ScrapItemsReportCommand(this, _bomItemsStore, defectListScrapItemsReport);
+            DefectListItemsChangesReportCommand = new DefectListItemsChangesReportCommand(this, _bomItemsStore, defectListItemsChangesReport);
+            AdditionalMaterialsReportCommand = new AdditionalMaterialsReportCommand(this, _bomItemsStore, auxiliaryMaterialsReport);
 
             OpenAddBomItemFormCommand = new OpenAddBomItemFormCommand(this, _selectedBomItemStore, productsStore, _bomItemsStore);
             OpenReplaceBomItemFormCommand = new OpenReplaceBomItemFormCommand(this, _selectedBomItemStore, productsStore, _bomItemsStore);
@@ -402,8 +413,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
             ExpandBomItemCommand = new ExpandBomItemCommand(this, bomItemsStore, false);
             CollapseBomItemCommand = new CollapseBomItemCommand(this, bomItemsStore);
 
-            OpenCreateRouteChartsFormCommand = new OpenCreateRouteChartsFormCommand(this);
-            CreateOneRouteChartCommand = new CreateRouteChartCommand(this);
+            OpenCreateRouteChartsFormCommand = new OpenCreateRouteChartsFormCommand(this, consolidateBomItemsWindowFactory);
+            CreateOneRouteChartCommand = new CreateRouteChartCommand(this, consolidateBomItemsWindowFactory);
             OpenMapDefectToDecisionEditFormCommand = new OpenMapDefectToDecisionEditFormCommand(this, defectToDecisionMapsStore, selectedDefectToDecisionMapStore);
             FillBomItemsWithRequiredReplaceCommand = new FillBomItemsWithRequiredReplaceCommand(this, bomItemsStore, saveBomItemCommand, bomItemsValidator);
             FillFinalDecisionBasedOnPmControlCommand = new FillFinalDecisionBasedOnPmControlCommand(this, bomItemsStore, bomHeadersStore, saveBomItemCommand, bomItemsValidator);
@@ -447,7 +458,16 @@ namespace DefectListWpfControl.DefectList.ViewModels
             ISaveBomItemCommand saveBomItemCommand,
             IBomItemsValidator bomItemsValidator,
             MeasurementMapStore measurementMapStore,
-            IMeasurementMapItemPresenterService measurementMapItemPresenterService)
+            IMeasurementMapItemPresenterService measurementMapItemPresenterService,
+            IMeasurementMapReport measurementMapReport,
+            IAuxiliaryMaterialsReport auxiliaryMaterialsReport,
+            IDefectListItemsChangesReport defectListItemsChangesReport,
+            IDefectListItemsReclamationReport defectListItemsReclamationReport,
+            IDefectListAllItemsReport defectListAllItemsReport,
+            IDefectListItemsReport defectListItemsReport,
+            IDefectListPurchaseItemsReport defectListPurchaseItemsReport,
+            IDefectListScrapItemsReport defectListScrapItemsReport,
+            ConsolidateBomItemsWindowFactory consolidateBomItemsWindowFactory)
         {
             var viewModel = new DefectListItemViewModel(
                 bomHeadersStore,
@@ -460,7 +480,16 @@ namespace DefectListWpfControl.DefectList.ViewModels
                 saveBomItemCommand,
                 bomItemsValidator,
                 measurementMapStore,
-                measurementMapItemPresenterService);
+                measurementMapItemPresenterService,
+                measurementMapReport,
+                auxiliaryMaterialsReport,
+                defectListItemsChangesReport,
+                defectListItemsReclamationReport,
+                defectListAllItemsReport,
+                defectListItemsReport,
+                defectListPurchaseItemsReport,
+                defectListScrapItemsReport,
+                consolidateBomItemsWindowFactory);
             viewModel.LoadBomItemsCommand?.Execute();
             return viewModel;
         }

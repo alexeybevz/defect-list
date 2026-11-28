@@ -2,12 +2,9 @@
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
-using DefectListBusinessLogic.Report;
 using DefectListDomain.CreatingReports;
 using DefectListDomain.Models;
 using DefectListDomain.ReportParameters;
-using DefectListDomain.Reports;
-using ReporterDomain.Services.CreateReportService;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.ViewModels;
 using DefectListWpfControl.ViewModelImplement;
@@ -18,15 +15,18 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
     {
         private readonly DefectListItemViewModel _bomItemViewModel;
         private readonly BomItemsStore _bomItemsStore;
+        private readonly IDefectListItemsReclamationReport _defectListItemsReclamationReport;
         private readonly Func<IBomItemModel, bool> _filterBomItems;
 
         public ExportDefectListReclamationToPdfCommand(
             DefectListItemViewModel bomItemViewModel,
             BomItemsStore bomItemsStore,
+            IDefectListItemsReclamationReport defectListItemsReclamationReport,
             Func<IBomItemModel, bool> filterBomItems)
         {
             _bomItemViewModel = bomItemViewModel;
             _bomItemsStore = bomItemsStore;
+            _defectListItemsReclamationReport = defectListItemsReclamationReport;
             _filterBomItems = filterBomItems;
         }
 
@@ -62,8 +62,7 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
                     BomItems = selectedBomItems
                 };
 
-                var report = DefectListIocKernel.Get<IDefectListItemsReclamationReport>();
-                var isReportCreated = await report.CreateAsync(
+                var isReportCreated = await _defectListItemsReclamationReport.CreateAsync(
                     _bomItemViewModel.BomHeader,
                     parm,
                     _bomItemViewModel.UserIdentity.Name);

@@ -13,11 +13,16 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
     {
         private readonly DefectListItemViewModel _bomItemViewModel;
         private readonly BomItemsStore _bomItemsStore;
+        private readonly IDefectListAllItemsReport _defectListAllItemsReport;
 
-        public ExportDefectListToExcelCommand(DefectListItemViewModel bomItemViewModel, BomItemsStore bomItemsStore)
+        public ExportDefectListToExcelCommand(
+            DefectListItemViewModel bomItemViewModel,
+            BomItemsStore bomItemsStore,
+            IDefectListAllItemsReport defectListAllItemsReport)
         {
             _bomItemViewModel = bomItemViewModel;
             _bomItemsStore = bomItemsStore;
+            _defectListAllItemsReport = defectListAllItemsReport;
         }
 
         public override async Task ExecuteAsync(object parameter = null)
@@ -31,8 +36,7 @@ namespace DefectListWpfControl.DefectList.Commands.ReportCommands
                     return;
                 }
 
-                var reportBuilder = DefectListIocKernel.Get<IDefectListAllItemsReport>();
-                var isReportCreated = await reportBuilder.CreateAsync(_bomItemViewModel.BomHeader, bomItems, _bomItemViewModel.UserIdentity.Name);
+                var isReportCreated = await _defectListAllItemsReport.CreateAsync(_bomItemViewModel.BomHeader, bomItems, _bomItemViewModel.UserIdentity.Name);
 
                 if (isReportCreated)
                     MessageBox.Show("Отчет сформирован.");

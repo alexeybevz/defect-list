@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using DefectListDomain.Commands;
+using DefectListDomain.CreatingReports;
 using DefectListDomain.ExternalData;
 using DefectListDomain.Models;
 using DefectListDomain.Queries;
@@ -38,7 +39,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
             IGetAllWpDtoQuery getAllWpDtoQuery,
             IGetAllMapsBomItemToRouteChartsQuery getAllMapsBomItemToRouteChartsQuery,
             ICreateMapBomItemToRouteChartCommand createMapBomItemToRouteChartCommand,
-            IGetAllRouteMapDtoQuery getAllRouteMapDtoQuery)
+            IGetAllRouteMapDtoQuery getAllRouteMapDtoQuery,
+            IExportCreatedRouteMapsReport exportCreatedRouteMapsReport)
         {
             _getAllMapsBomItemToRouteChartsQuery = getAllMapsBomItemToRouteChartsQuery;
             BomHeader = bomHeader;
@@ -51,7 +53,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
 
             Rows = new ObservableCollection<ConsolidateBomItemViewModel>();
             CreateRouteChartsCommand = new CreateRouteChartsCommand(this, routeMapFactory, createMapBomItemToRouteChartCommand);
-            ExportCreatedRouteMapsCommand = new ExportCreatedRouteMapsCommand(this, getAllRouteMapDtoQuery);
+            ExportCreatedRouteMapsCommand = new ExportCreatedRouteMapsCommand(this, getAllRouteMapDtoQuery, exportCreatedRouteMapsReport);
             IsConsolidateBomItemsByName = !PermissionsStore.IsCanOtkCreateRouteMapsUser;
 
             LoadConsolidateBomItemsCommand = new LoadConsolidateBomItemsCommand(this, selectedBomItems, _getAllMapsBomItemToRouteChartsQuery, getAllProductDtoQuery);
@@ -76,7 +78,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
             IGetAllWpDtoQuery getAllWpDtoQuery,
             IGetAllMapsBomItemToRouteChartsQuery getAllMapsBomItemToRouteChartsQuery,
             ICreateMapBomItemToRouteChartCommand createMapBomItemToRouteChartCommand,
-            IGetAllRouteMapDtoQuery getAllRouteMapDtoQuery)
+            IGetAllRouteMapDtoQuery getAllRouteMapDtoQuery,
+            IExportCreatedRouteMapsReport exportCreatedRouteMapsReport)
         {
             var instanse = new ConsolidateBomItemsViewModel();
             await instanse.InitializeAsync(
@@ -87,7 +90,8 @@ namespace DefectListWpfControl.DefectList.ViewModels
                 getAllWpDtoQuery,
                 getAllMapsBomItemToRouteChartsQuery,
                 createMapBomItemToRouteChartCommand,
-                getAllRouteMapDtoQuery);
+                getAllRouteMapDtoQuery,
+                exportCreatedRouteMapsReport);
             return instanse;
         }
 

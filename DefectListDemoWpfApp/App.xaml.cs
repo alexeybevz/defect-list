@@ -4,6 +4,7 @@ using System.Windows;
 using DefectListWpfControl;
 using DefectListWpfControl.DefectList.Views;
 using ReporterDomain.Auth;
+using ReporterDomain.Services.ActiveDirectoryService;
 
 namespace DefectListDemoWpfApp
 {

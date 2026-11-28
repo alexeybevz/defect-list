@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using DefectListDomain.CreatingReports;
 using DefectListWpfControl.DefectList.Commands.ReportCommands;
 using DefectListWpfControl.DefectList.Commons;
 using DefectListWpfControl.DefectList.Stores;
@@ -68,7 +69,11 @@ namespace DefectListWpfControl.DefectList.ViewModels
 
         public AsyncCommandBase CreateReportCommand { get; }
 
-        public ChangesFinalDecisionReportViewModel(BomItemsStore bomItemsStore, ProductsStore productsStore, string userName)
+        public ChangesFinalDecisionReportViewModel(
+            BomItemsStore bomItemsStore,
+            ProductsStore productsStore,
+            IChangesFinalDecisionReport changesFinalDecisionReport,
+            string userName)
         {
             var currentDate = DateTime.Now;
             StartDate = new DateTime(currentDate.Year, currentDate.Month, 1);
@@ -86,7 +91,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
             });
             SelectedDetalTyp = ComboBoxHelper.AllOption;
 
-            CreateReportCommand = new ChangesFinalDecisionReportCommand(this, bomItemsStore, productsStore, userName);
+            CreateReportCommand = new ChangesFinalDecisionReportCommand(this, bomItemsStore, productsStore, changesFinalDecisionReport, userName);
         }
     }
 }

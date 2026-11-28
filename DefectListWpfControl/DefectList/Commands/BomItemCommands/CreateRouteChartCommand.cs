@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using DefectListWpfControl.DefectList.Factories;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.ViewModels;
-using DefectListWpfControl.DefectList.Views;
 using DefectListWpfControl.ViewModelImplement;
 
 namespace DefectListWpfControl.DefectList.Commands.BomItemCommands
@@ -12,10 +12,14 @@ namespace DefectListWpfControl.DefectList.Commands.BomItemCommands
     public class CreateRouteChartCommand : AsyncCommandBase
     {
         private readonly DefectListItemViewModel _bomItemViewModel;
+        private readonly ConsolidateBomItemsWindowFactory _consolidateBomItemsWindowFactory;
 
-        public CreateRouteChartCommand(DefectListItemViewModel bomItemViewModel)
+        public CreateRouteChartCommand(
+            DefectListItemViewModel bomItemViewModel,
+            ConsolidateBomItemsWindowFactory consolidateBomItemsWindowFactory)
         {
             _bomItemViewModel = bomItemViewModel;
+            _consolidateBomItemsWindowFactory = consolidateBomItemsWindowFactory;
         }
 
         public override async Task ExecuteAsync(object parameter = null)
@@ -23,7 +27,8 @@ namespace DefectListWpfControl.DefectList.Commands.BomItemCommands
             try
             {
                 var selectedBomItems = new List<BomItemViewModel>() {_bomItemViewModel.SelectedBomItemViewModel};
-                var form = await ConsolidateBomItemsWindow.CreateAsync(_bomItemViewModel.BomHeader, selectedBomItems);
+
+                var form = await _consolidateBomItemsWindowFactory.CreateAsync(_bomItemViewModel.BomHeader, selectedBomItems);
                 var vm = (ConsolidateBomItemsViewModel)form.DataContext;
 
                 vm.CreateRouteChartsCommand.Execute(null);

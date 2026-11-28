@@ -100,6 +100,8 @@
     <Compile Include="DefectList\Commands\BomHeaderCommands\OpenChoiceRootItemFormCommand.cs" />
     <Compile Include="DefectList\Commands\BomHeaderCommands\OpenEditBomHeaderFormCommand.cs" />
     <Compile Include="DefectList\Commands\BomHeaderCommands\OpenFilterSettingsCommand.cs" />
+    <Compile Include="DefectList\Commands\BomHeaderCommands\OpenRepairMethodListWindowCommand.cs" />
+    <Compile Include="DefectList\Commands\BomHeaderCommands\OpenRepairMethodToItemListWindowCommand.cs" />
     <Compile Include="DefectList\Commands\BomHeaderCommands\SubscribeUserOnBomHeaderCommand.cs" />
     <Compile Include="DefectList\Commands\BomHeaderCommands\UnSubscribeUserOnBomHeaderCommand.cs" />
     <Compile Include="DefectList\Commands\BomHeaderCommands\UpdateStateBomHeaderCommand.cs" />
@@ -147,7 +149,7 @@
     <Compile Include="DefectList\Commands\DefectToDecisionMapCommands\OpenEditDefectToDecisionMapCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapCommands\OpenFormSketchViewCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapCommands\OpenMeasurementMapEditFormCommand.cs" />
-    <Compile Include="DefectList\Commands\MeasurementMapCommands\ExportMeasurementMapCommand.cs" />
+    <Compile Include="DefectList\Commands\ReportCommands\ExportMeasurementMapCommand.cs" />
     <Compile Include="DefectList\Commands\LoadProductsCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapCommands\CreateMeasurementMapCommand.cs" />
     <Compile Include="DefectList\Commands\MeasurementMapCommands\LoadMeasurementMapCommand.cs" />
@@ -211,7 +213,10 @@
     <Compile Include="DefectList\Components\DefectToDecisionMapDetailsForm.xaml.cs">
       <DependentUpon>DefectToDecisionMapDetailsForm.xaml</DependentUpon>
     </Compile>
+    <Compile Include="DefectList\Factories\ConsolidateBomItemsWindowFactory.cs" />
     <Compile Include="DefectList\Factories\MeasurementMapDictionaryListWindowFactory.cs" />
+    <Compile Include="DefectList\Factories\RepairMethodListWindowFactory.cs" />
+    <Compile Include="DefectList\Factories\RepairMethodToItemListWindowFactory.cs" />
     <Compile Include="DefectList\Stores\BomHeadersStore.cs" />
     <Compile Include="DefectList\Stores\BomHeaderSubscribersStore.cs" />
     <Compile Include="DefectList\Stores\BomItemFieldPermissionToRoleStore.cs" />
@@ -225,6 +230,8 @@
     <Compile Include="DefectList\Stores\OpenedBomHeadersStore.cs" />
     <Compile Include="DefectList\Stores\PermissionsStore.cs" />
     <Compile Include="DefectList\Stores\ProductsStore.cs" />
+    <Compile Include="DefectList\Stores\RepairMethodStore.cs" />
+    <Compile Include="DefectList\Stores\RepairMethodToItemStore.cs" />
     <Compile Include="DefectList\Stores\RootItemsStore.cs" />
     <Compile Include="DefectList\Stores\SelectedBomHeaderStore.cs" />
     <Compile Include="DefectList\Stores\SelectedBomItemStore.cs" />
@@ -265,6 +272,11 @@
     <Compile Include="DefectList\ViewModels\MeasurementMapViewModel.cs" />
     <Compile Include="DefectList\ViewModels\ProductItemViewModel.cs" />
     <Compile Include="DefectList\ViewModels\RepairMethodAlternativesViewModel.cs" />
+    <Compile Include="DefectList\ViewModels\RepairMethodListViewModel.cs" />
+    <Compile Include="DefectList\ViewModels\RepairMethodToItemEditViewModel.cs" />
+    <Compile Include="DefectList\ViewModels\RepairMethodToItemListViewModel.cs" />
+    <Compile Include="DefectList\ViewModels\RepairMethodToItemViewModel.cs" />
+    <Compile Include="DefectList\ViewModels\RootItemCheckedViewModel.cs" />
     <Compile Include="DefectList\ViewModels\RootItemViewModel.cs" />
     <Compile Include="DefectList\ViewModels\SelectItemViewModel.cs" />
     <Compile Include="DefectList\ViewModels\SplitBomItemViewModel.cs" />
@@ -333,6 +345,15 @@
     </Compile>
     <Compile Include="DefectList\Views\RepairMethodAlternativesWindow.xaml.cs">
       <DependentUpon>RepairMethodAlternativesWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DefectList\Views\RepairMethodListWindow.xaml.cs">
+      <DependentUpon>RepairMethodListWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DefectList\Views\RepairMethodToItemEditWindow.xaml.cs">
+      <DependentUpon>RepairMethodToItemEditWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="DefectList\Views\RepairMethodToItemListWindow.xaml.cs">
+      <DependentUpon>RepairMethodToItemListWindow.xaml</DependentUpon>
     </Compile>
     <Compile Include="DefectList\Views\SelectItemWindow.xaml.cs">
       <DependentUpon>SelectItemWindow.xaml</DependentUpon>
@@ -489,6 +510,15 @@
     </Page>
     <Page Include="DefectList\Views\RepairMethodAlternativesWindow.xaml">
       <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DefectList\Views\RepairMethodListWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DefectList\Views\RepairMethodToItemEditWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="DefectList\Views\RepairMethodToItemListWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="DefectList\Views\SelectItemWindow.xaml">

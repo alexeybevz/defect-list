@@ -60,6 +60,9 @@
     <Compile Include="Commands\ICreateMeasurementMapDictionaryItemCommand.cs" />
     <Compile Include="Commands\ICreateMeasurementMapDictionaryVersionCommand.cs" />
     <Compile Include="Commands\ICreateNotificationEventSubscriberCommand.cs" />
+    <Compile Include="Commands\ICreateRepairMethodCommand.cs" />
+    <Compile Include="Commands\ICreateRepairMethodToItemCommand.cs" />
+    <Compile Include="Commands\IReplaceRepairMethodToItemBindingsCommand.cs" />
     <Compile Include="Commands\ICreateRootItemCommand.cs" />
     <Compile Include="Commands\IDeleteBomHeaderCommand.cs" />
     <Compile Include="Commands\IDeleteBomItemCommand.cs" />
@@ -67,6 +70,8 @@
     <Compile Include="Commands\IDeleteMapBomItemToRouteChartCommand.cs" />
     <Compile Include="Commands\IDeleteMeasurementMapDictionaryItemCommand.cs" />
     <Compile Include="Commands\IDeleteNotificationEventSubscriberCommand.cs" />
+    <Compile Include="Commands\IDeleteRepairMethodCommand.cs" />
+    <Compile Include="Commands\IDeleteRepairMethodToItemCommand.cs" />
     <Compile Include="Commands\IDeleteRootItemCommand.cs" />
     <Compile Include="Commands\IExpandBomItemNodeCommand.cs" />
     <Compile Include="Commands\ILoadBomItemsToBomHeaderCommand.cs" />
@@ -155,6 +160,8 @@
     <Compile Include="Models\NotificationEventSubscriber.cs" />
     <Compile Include="Models\NotificationEventType.cs" />
     <Compile Include="Models\RecommendedRepairMethodAlternative.cs" />
+    <Compile Include="Models\RepairMethod.cs" />
+    <Compile Include="Models\RepairMethodToItem.cs" />
     <Compile Include="Models\ReportExecutionResult.cs" />
     <Compile Include="Models\RootItem.cs" />
     <Compile Include="Models\RouteChartTrackInfo.cs" />
@@ -175,6 +182,8 @@
     <Compile Include="Queries\IGetAllMeasurementMapDictionariesQuery.cs" />
     <Compile Include="Queries\IGetAllMeasurementMapItemLogsQuery.cs" />
     <Compile Include="Queries\IGetAllNotificationEventSubscribersQuery.cs" />
+    <Compile Include="Queries\IGetAllRepairMethodsQuery.cs" />
+    <Compile Include="Queries\IGetAllRepairMethodToItemQuery.cs" />
     <Compile Include="Queries\IGetAllRootItemsQuery.cs" />
     <Compile Include="Queries\IGetAllStateDetalsQuery.cs" />
     <Compile Include="Queries\IGetAllNotificationDispatchesQuery.cs" />

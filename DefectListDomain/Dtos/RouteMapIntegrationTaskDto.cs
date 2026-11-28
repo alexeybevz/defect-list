@@ -31,5 +31,6 @@ namespace DefectListDomain.Dtos
         public int DocId { get; set; }
         public string PartyComment { get; set; }
         public string SerialNumber { get; set; }
+        public string BomHeaderStartType { get; set; }
     }
 }
