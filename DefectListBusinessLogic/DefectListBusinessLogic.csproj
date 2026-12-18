@@ -48,15 +48,17 @@
     <ErrorReport>prompt</ErrorReport>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
+  <PropertyGroup>
+    <!-- Включает автоматическое перенаправление версий сборок (лечит ошибки System.Memory / System.Buffers) -->
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <GenerateBindingRedirectsOutputType>true</GenerateBindingRedirectsOutputType>
+    <!-- Принудительно подтягивает недостающие фасады .NET Standard 2.0 для .NET 4.6.1 -->
+    <DependsOnNETStandard>true</DependsOnNETStandard>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="ClosedXML, Version=0.87.0.0, Culture=neutral, PublicKeyToken=fd1eb21b62ae805b, processorArchitecture=MSIL">
       <HintPath>..\packages\ClosedXML.0.87.1\lib\net40\ClosedXML.dll</HintPath>
       <Private>True</Private>
-    </Reference>
-    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Windows\assembly\GAC_MSIL\CrystalDecisions.CrystalReports.Engine\13.0.3500.0__692fbea5521e1304\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
-      <Private>False</Private>
     </Reference>
     <Reference Include="Dapper, Version=1.50.2.0, Culture=neutral, processorArchitecture=MSIL">
       <HintPath>..\packages\Dapper.1.50.2\lib\net451\Dapper.dll</HintPath>
@@ -70,11 +72,34 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\lib\FirebirdSql.Data.FirebirdClient.dll</HintPath>
     </Reference>
+    <Reference Include="netstandard, Version=2.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51">
+      <EmbedInteropTypes>False</EmbedInteropTypes>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="PresentationFramework" />
+    <Reference Include="QuestPDF, Version=2026.9.2.0, Culture=neutral, PublicKeyToken=0f3c2b2315ff52c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\QuestPDF.2026.9.2\lib\netstandard2.0\QuestPDF.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
+    <Reference Include="System.Buffers, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\netstandard2.0\System.Buffers.dll</HintPath>
+    </Reference>
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Memory, Version=4.0.2.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\netstandard2.0\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors, Version=4.1.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\netstandard2.0\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\netstandard2.0\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net461\System.ValueTuple.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -169,6 +194,7 @@
     <Compile Include="Queries\GetMeasurementMapDictionaryByCodeQuery.cs" />
     <Compile Include="Queries\GetMeasurementMapDictionaryByIdQuery.cs" />
     <Compile Include="Queries\GetMeasurementsMapTypeFormsQuery.cs" />
+    <Compile Include="Queries\GetUserQuery.cs" />
     <Compile Include="Report\AuxiliaryMaterialsReport.cs" />
     <Compile Include="Report\AuxiliaryMaterialsReportLoggingDecorator.cs" />
     <Compile Include="Report\ChangesFinalDecisionReport.cs" />
@@ -182,10 +208,12 @@
     <Compile Include="Report\DefectListAllItemsReportLoggingDecorator.cs" />
     <Compile Include="Report\DefectListItemsChangesReport.cs" />
     <Compile Include="Report\DefectListItemsChangesReportLoggingDecorator.cs" />
+    <Compile Include="Report\DefectListItemsPdfDocument.cs" />
+    <Compile Include="Report\DefectListItemsPdfRptBuilder.cs" />
+    <Compile Include="Report\DefectListItemsReclamationPdfDocument.cs" />
+    <Compile Include="Report\DefectListItemsReclamationPdfReportBuilder.cs" />
     <Compile Include="Report\DefectListItemsReclamationReportLoggingDecorator.cs" />
-    <Compile Include="Report\DefectListItemsReclamationRptBuilder.cs" />
     <Compile Include="Report\DefectListItemsReportLoggingDecorator.cs" />
-    <Compile Include="Report\DefectListItemsRptBuilder.cs" />
     <Compile Include="Report\DefectListItemsRptParmBuilder.cs" />
     <Compile Include="Report\DefectListPurchaseItemsReport.cs" />
     <Compile Include="Report\DefectListPurchaseItemsReportLoggingDecorator.cs" />
@@ -196,7 +224,6 @@
     <Compile Include="Report\GetItemInfoByAllProductsReport.cs" />
     <Compile Include="Report\GetItemInfoByAllProductsReportLoggingDecorator.cs" />
     <Compile Include="Report\MeasurementMapReportLoggingDecorator.cs" />
-    <Compile Include="Report\ReportLoggingDecorator.cs" />
     <Compile Include="Report\MeasurementMapReport.cs" />
     <Compile Include="Report\SummaryByOrdersReport.cs" />
     <Compile Include="Report\SummaryByOrdersReportLoggingDecorator.cs" />
@@ -217,7 +244,9 @@
     <Compile Include="Services\GetBomViewService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\NotificationDispatchesService\NotificationDispatchesService.cs" />
+    <Compile Include="Services\PdfInitializer.cs" />
     <Compile Include="Services\ReportExecutionLogger.cs" />
+    <Compile Include="Services\SpecifKeyCreator.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Report\DataSetReport.xsc">
@@ -238,17 +267,20 @@
       <Project>{2db21209-dff6-43e3-93d0-b3b84dbf3bb4}</Project>
       <Name>DefectListDomain</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ReporterBusinessLogic\ReporterBusinessLogic.csproj">
-      <Project>{bfe2c817-16ec-4bc3-9db3-9f80f88c9ddf}</Project>
-      <Name>ReporterBusinessLogic</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ReporterDomain\ReporterDomain.csproj">
-      <Project>{426e3487-47cb-44e3-9fdf-da8a0691a951}</Project>
-      <Name>ReporterDomain</Name>
+    <ProjectReference Include="..\ReporterShared\ReporterShared.csproj">
+      <Project>{3cc8ed2e-8197-4010-b892-fe0460a827bc}</Project>
+      <Name>ReporterShared</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Import Project="..\packages\QuestPDF.2026.9.2\build\net4\QuestPDF.targets" Condition="Exists('..\packages\QuestPDF.2026.9.2\build\net4\QuestPDF.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\QuestPDF.2026.9.2\build\net4\QuestPDF.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\QuestPDF.2026.9.2\build\net4\QuestPDF.targets'))" />
+  </Target>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

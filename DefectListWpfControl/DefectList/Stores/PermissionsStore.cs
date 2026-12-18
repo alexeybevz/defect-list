@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
-using ReporterDomain.Auth;
+using ReporterShared.Services.Auth;
 
 namespace DefectListWpfControl.DefectList.Stores
 {

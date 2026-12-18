@@ -9,7 +9,7 @@ using DefectListDomain.Dtos;
 using DefectListWpfControl.DefectList.Commands;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.ViewModelImplement;
-using ReporterBusinessLogic;
+using DefectListBusinessLogic.Services;
 
 namespace DefectListWpfControl.DefectList.ViewModels
 {

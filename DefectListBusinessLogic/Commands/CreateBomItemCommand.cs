@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using Dapper;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared.Services.DbConnectionsFactory;
 using DefectListDomain.Commands;
 using DefectListDomain.Dtos;
 using DefectListDomain.Models;

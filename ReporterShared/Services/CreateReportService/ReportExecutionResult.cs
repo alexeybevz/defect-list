@@ -1,4 +1,4 @@
-﻿namespace DefectListDomain.Models
+﻿namespace ReporterShared.Services.CreateReportService
 {
     public class ReportExecutionResult<TResult>
     {

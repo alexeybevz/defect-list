@@ -5,10 +5,10 @@ using System.Data.SqlClient;
 using System.Linq;
 using System.Threading.Tasks;
 using Dapper;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared.Services.DbConnectionsFactory;
 using DefectListDomain.Commands;
 using DefectListDomain.Models;
-using ReporterBusinessLogic;
+using ReporterShared;
 
 namespace DefectListBusinessLogic.Commands
 {

@@ -30,9 +30,6 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
-    <Reference Include="CrystalDecisions.ReportSource, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
-    <Reference Include="CrystalDecisions.Shared, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL" />
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
@@ -162,11 +159,12 @@
     <Compile Include="Models\RecommendedRepairMethodAlternative.cs" />
     <Compile Include="Models\RepairMethod.cs" />
     <Compile Include="Models\RepairMethodToItem.cs" />
-    <Compile Include="Models\ReportExecutionResult.cs" />
+    <Compile Include="Models\Role.cs" />
     <Compile Include="Models\RootItem.cs" />
     <Compile Include="Models\RouteChartTrackInfo.cs" />
     <Compile Include="Models\SerialEntry.cs" />
     <Compile Include="Models\StateDetals.cs" />
+    <Compile Include="Models\User.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Queries\IGetAllBomHeadersQuery.cs" />
     <Compile Include="Queries\IGetAllBomHeaderSubscribersQuery.cs" />
@@ -192,21 +190,9 @@
     <Compile Include="Queries\IGetMeasurementMapDictionaryByCodeQuery.cs" />
     <Compile Include="Queries\IGetMeasurementMapDictionaryByIdQuery.cs" />
     <Compile Include="Queries\IGetMeasurementsMapTypeFormsQuery.cs" />
+    <Compile Include="Queries\IGetUserQuery.cs" />
     <Compile Include="ReportParameters\DefectListItemsRptParm.cs" />
-    <Compile Include="Reports\DefectListItems.cs">
-      <DependentUpon>DefectListItems.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
-    <Compile Include="Reports\DefectListItemsReclamation.cs">
-      <DependentUpon>DefectListItemsReclamation.rpt</DependentUpon>
-      <AutoGen>True</AutoGen>
-      <SubType>Component</SubType>
-      <DesignTime>True</DesignTime>
-    </Compile>
     <Compile Include="Services\IMeasurementMapItemPresenterService.cs" />
-    <Compile Include="Services\IReportExecutionLogger.cs" />
     <Compile Include="Services\NotificationDispatchesService\IBomItemsBzrChangesDailyDigestBuilder.cs" />
     <Compile Include="Services\IBomItemsCloner.cs" />
     <Compile Include="Services\IBomItemsEditor.cs" />
@@ -223,14 +209,18 @@
     <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Reports\DefectListItems.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>DefectListItems.cs</LastGenOutput>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Reports\DefectListItemsReclamation.rpt">
-      <Generator>CrystalDecisions.VSDesigner.CodeGen.ReportCodeGenerator</Generator>
-      <LastGenOutput>DefectListItemsReclamation.cs</LastGenOutput>
-    </EmbeddedResource>
+    <None Include="Fonts\times.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Fonts\timesbd.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Fonts\timesbi.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Fonts\timesi.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

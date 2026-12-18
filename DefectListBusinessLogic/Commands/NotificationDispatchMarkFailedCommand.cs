@@ -1,6 +1,6 @@
 ﻿using System.Threading.Tasks;
 using DefectListDomain.Commands;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared.Services.DbConnectionsFactory;
 using Dapper;
 
 namespace DefectListBusinessLogic.Commands

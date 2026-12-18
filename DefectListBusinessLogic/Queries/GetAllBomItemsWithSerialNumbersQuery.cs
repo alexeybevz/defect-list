@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared.Services.DbConnectionsFactory;
 using DefectListDomain.Queries;
 using Dapper;
 using DefectListDomain.Models;

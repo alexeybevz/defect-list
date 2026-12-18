@@ -9,7 +9,7 @@ using System.Windows;
 using DefectListDomain.ExternalData;
 using DefectListDomain.Models;
 using DefectListWpfControl.DefectList.Stores;
-using ReporterBusinessLogic;
+using DefectListBusinessLogic.Services;
 
 namespace DefectListWpfControl.DefectList.Commands.ConsolidateBomItemsCommands
 {

@@ -6,7 +6,7 @@ using DefectListDomain.Commands;
 using DefectListDomain.Models;
 using DefectListDomain.Queries;
 using DefectListBusinessLogic.Services;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared.Services.DbConnectionsFactory;
 
 namespace DefectListBusinessLogic.Commands
 {

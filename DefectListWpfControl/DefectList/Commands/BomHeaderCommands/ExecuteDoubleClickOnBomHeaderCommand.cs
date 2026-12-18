@@ -6,11 +6,11 @@ namespace DefectListWpfControl.DefectList.Commands.BomHeaderCommands
 {
     public class ExecuteDoubleClickOnBomHeaderCommand : CommandBase
     {
-        private readonly OpenedBomHeadersStore _openedBomHeadersStore;
+        private readonly DefectListItemWindowManager _windowManager;
 
-        public ExecuteDoubleClickOnBomHeaderCommand(OpenedBomHeadersStore openedBomHeadersStore)
+        public ExecuteDoubleClickOnBomHeaderCommand(DefectListItemWindowManager windowManager)
         {
-            _openedBomHeadersStore = openedBomHeadersStore;
+            _windowManager = windowManager;
         }
 
         public override void Execute(object parameter = null)
@@ -18,7 +18,7 @@ namespace DefectListWpfControl.DefectList.Commands.BomHeaderCommands
             var bomHeaderViewModel = parameter as BomHeaderViewModel;
             if (bomHeaderViewModel != null)
             {
-                var cmd = new DoubleClickBomHeaderCommand(_openedBomHeadersStore, bomHeaderViewModel);
+                var cmd = new DoubleClickBomHeaderCommand(_windowManager, bomHeaderViewModel);
                 cmd.Execute(null);
             }
         }

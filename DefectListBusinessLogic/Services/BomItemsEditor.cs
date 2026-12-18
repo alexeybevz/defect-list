@@ -8,7 +8,6 @@ using DefectListDomain.EventArgs;
 using DefectListDomain.ExternalData;
 using DefectListDomain.Models;
 using DefectListDomain.Services;
-using ReporterBusinessLogic;
 
 namespace DefectListBusinessLogic.Services
 {

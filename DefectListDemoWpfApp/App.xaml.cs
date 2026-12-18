@@ -1,10 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows;
-using DefectListWpfControl;
 using DefectListWpfControl.DefectList.Views;
-using ReporterDomain.Auth;
-using ReporterDomain.Services.ActiveDirectoryService;
+using ReporterShared.Services.Auth;
+using ReporterShared.Services.ActiveDirectoryService;
 
 namespace DefectListDemoWpfApp
 {
@@ -22,12 +21,12 @@ namespace DefectListDemoWpfApp
             AppDomain.CurrentDomain.SetThreadPrincipal(customPrincipal);
 
             IocKernel.Initialize(
-                new IocConfiguration());
-            DefectListIocKernel.Initialize(new DefectListNinjectModule());
+                new IocConfiguration(),
+                new DefectListNinjectModule());
 
             SetDebugCustomPrincipalIdentity(customPrincipal);
 
-            var window = DefectListIocKernel.Get<DefectListHeaderWindow>();
+            var window = IocKernel.Get<DefectListHeaderWindow>();
             window.Show();
         }
 

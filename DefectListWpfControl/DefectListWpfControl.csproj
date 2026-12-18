@@ -51,11 +51,6 @@
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="CrystalDecisions.CrystalReports.Engine, Version=13.0.3500.0, Culture=neutral, PublicKeyToken=692fbea5521e1304, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Windows\assembly\GAC_MSIL\CrystalDecisions.CrystalReports.Engine\13.0.3500.0__692fbea5521e1304\CrystalDecisions.CrystalReports.Engine.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="FontAwesome.WPF, Version=4.7.0.37774, Culture=neutral, PublicKeyToken=0758b07a11a4f466, processorArchitecture=MSIL">
       <HintPath>..\packages\FontAwesome.WPF.4.7.0.9\lib\net40\FontAwesome.WPF.dll</HintPath>
       <Private>True</Private>
@@ -214,6 +209,7 @@
       <DependentUpon>DefectToDecisionMapDetailsForm.xaml</DependentUpon>
     </Compile>
     <Compile Include="DefectList\Factories\ConsolidateBomItemsWindowFactory.cs" />
+    <Compile Include="DefectList\Factories\DefectListItemWindowFactory.cs" />
     <Compile Include="DefectList\Factories\MeasurementMapDictionaryListWindowFactory.cs" />
     <Compile Include="DefectList\Factories\RepairMethodListWindowFactory.cs" />
     <Compile Include="DefectList\Factories\RepairMethodToItemListWindowFactory.cs" />
@@ -227,7 +223,7 @@
     <Compile Include="DefectList\Stores\LookupStore.cs" />
     <Compile Include="DefectList\Stores\MeasurementMapDictionaryStore.cs" />
     <Compile Include="DefectList\Stores\MeasurementMapStore.cs" />
-    <Compile Include="DefectList\Stores\OpenedBomHeadersStore.cs" />
+    <Compile Include="DefectList\Stores\DefectListItemWindowManager.cs" />
     <Compile Include="DefectList\Stores\PermissionsStore.cs" />
     <Compile Include="DefectList\Stores\ProductsStore.cs" />
     <Compile Include="DefectList\Stores\RepairMethodStore.cs" />
@@ -367,7 +363,6 @@
     <Compile Include="HelpersWindow\ChoiceDateWindow.xaml.cs">
       <DependentUpon>ChoiceDateWindow.xaml</DependentUpon>
     </Compile>
-    <Compile Include="DefectListIocKernel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
     </Compile>
@@ -551,13 +546,9 @@
       <Project>{2DB21209-DFF6-43E3-93D0-B3B84DBF3BB4}</Project>
       <Name>DefectListDomain</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ReporterBusinessLogic\ReporterBusinessLogic.csproj">
-      <Project>{BFE2C817-16EC-4BC3-9DB3-9F80F88C9DDF}</Project>
-      <Name>ReporterBusinessLogic</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ReporterDomain\ReporterDomain.csproj">
-      <Project>{426e3487-47cb-44e3-9fdf-da8a0691a951}</Project>
-      <Name>ReporterDomain</Name>
+    <ProjectReference Include="..\ReporterShared\ReporterShared.csproj">
+      <Project>{3cc8ed2e-8197-4010-b892-fe0460a827bc}</Project>
+      <Name>ReporterShared</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup />

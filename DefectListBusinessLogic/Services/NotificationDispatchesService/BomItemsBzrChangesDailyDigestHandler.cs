@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using DefectListDomain.Models;
+using DefectListDomain.Queries;
 using DefectListDomain.Services.NotificationDispatchesService;
-using ReporterBusinessLogic.Services.UserService;
 
 namespace DefectListBusinessLogic.Services.NotificationDispatchesService
 {
@@ -11,23 +11,23 @@ namespace DefectListBusinessLogic.Services.NotificationDispatchesService
     {
         private readonly IBomItemsBzrChangesDailyDigestBuilder _bomItemsChangesDailyDigestBuilder;
         private readonly IDefectListEmailService _emailService;
-        private readonly IUserService _userService;
+        private readonly IGetUserQuery _getUserQuery;
 
         public BomItemsBzrChangesDailyDigestHandler(
             IBomItemsBzrChangesDailyDigestBuilder bomItemsChangesDailyDigestBuilder,
             IDefectListEmailService emailService,
-            IUserService userService)
+            IGetUserQuery getUserQuery)
         {
             _bomItemsChangesDailyDigestBuilder = bomItemsChangesDailyDigestBuilder;
             _emailService = emailService;
-            _userService = userService;
+            _getUserQuery = getUserQuery;
         }
 
         public NotificationEventType EventType => NotificationEventType.BomItemsBzrChangesDailyDigest;
 
         public async Task SendAsync(int userId, DateTime digestDate)
         {
-            var dbUser = _userService.GetUser(userId);
+            var dbUser = await _getUserQuery.Execute(userId);
             if (dbUser == null || !dbUser.IsActive)
                 return;
 

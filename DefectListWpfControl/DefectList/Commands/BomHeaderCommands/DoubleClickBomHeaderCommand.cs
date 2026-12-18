@@ -8,42 +8,30 @@ namespace DefectListWpfControl.DefectList.Commands.BomHeaderCommands
 {
     public class DoubleClickBomHeaderCommand : CommandBase
     {
-        private readonly OpenedBomHeadersStore _openedBomHeadersStore;
+        private readonly DefectListItemWindowManager _windowManager;
         private readonly BomHeaderViewModel _bomHeaderViewModel;
 
-        public DoubleClickBomHeaderCommand(OpenedBomHeadersStore openedBomHeadersStore, BomHeaderViewModel bomHeaderViewModel)
+        public DoubleClickBomHeaderCommand(DefectListItemWindowManager windowManager, BomHeaderViewModel bomHeaderViewModel)
         {
-            _openedBomHeadersStore = openedBomHeadersStore;
+            _windowManager = windowManager;
             _bomHeaderViewModel = bomHeaderViewModel;
         }
 
         public override void Execute(object parameter = null)
         {
-            var bomHeader = _bomHeaderViewModel;
-
-            if (bomHeader == null)
+            if (_bomHeaderViewModel == null)
                 return;
 
-            if (bomHeader.TotalRowsCount == 0)
+            if (_bomHeaderViewModel.TotalRowsCount == 0)
             {
-                MessageBox.Show($"Не загружен состав ремонтного изделия по заказу '{bomHeader.Orders}'. \n\n" +
+                MessageBox.Show($"Не загружен состав ремонтного изделия по заказу '{_bomHeaderViewModel.Orders}'. \n\n" +
                                 "Для загрузки состава в меню нажмите 'Действие' -> 'Загрузить состав в дефектовочную ведомость'.", "", MessageBoxButton.OK, MessageBoxImage.Information);
                 return;
             }
 
             try
             {
-                var form = _openedBomHeadersStore.GetOpenedForm(bomHeader.BomId);
-                if (form == null)
-                {
-                    form = _openedBomHeadersStore.Add(bomHeader.BomId);
-                    form.Show();
-                }
-                else
-                {
-                    form.Focus();
-                }
-                
+                _windowManager.Open(_bomHeaderViewModel.BomHeader);
             }
             catch (Exception ex)
             {

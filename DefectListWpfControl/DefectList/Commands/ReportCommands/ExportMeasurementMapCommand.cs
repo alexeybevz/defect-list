@@ -5,7 +5,7 @@ using DefectListDomain.CreatingReports;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.ViewModels;
 using DefectListWpfControl.ViewModelImplement;
-using ReporterDomain.Auth;
+using ReporterShared.Services.Auth;
 
 namespace DefectListWpfControl.DefectList.Commands.ReportCommands
 {

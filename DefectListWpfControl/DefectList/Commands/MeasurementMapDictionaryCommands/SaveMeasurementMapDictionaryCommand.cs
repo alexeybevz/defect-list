@@ -1,6 +1,5 @@
 using System.Linq;
 using System.Threading.Tasks;
-using DefectListDomain.Models;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.ViewModels;
 using DefectListWpfControl.ViewModelImplement;

@@ -1,6 +1,6 @@
 ﻿using Dapper;
 using System;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared.Services.DbConnectionsFactory;
 using DefectListDomain.Queries;
 using System.Collections.Generic;
 using System.Linq;

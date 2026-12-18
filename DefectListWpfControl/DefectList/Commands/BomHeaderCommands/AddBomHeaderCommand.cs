@@ -4,7 +4,7 @@ using DefectListWpfControl.DefectList.ViewModels;
 using DefectListWpfControl.ViewModelImplement;
 using System;
 using DefectListDomain.Models;
-using ReporterDomain.Auth;
+using ReporterShared.Services.Auth;
 
 namespace DefectListWpfControl.DefectList.Commands.BomHeaderCommands
 {

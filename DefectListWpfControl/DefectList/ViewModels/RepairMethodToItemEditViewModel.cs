@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using DefectListDomain.Exceptions;
-using DefectListDomain.Models;
 using System.Windows.Input;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.Views;

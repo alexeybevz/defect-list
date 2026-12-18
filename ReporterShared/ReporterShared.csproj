@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{3CC8ED2E-8197-4010-B892-FE0460A827BC}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>ReporterShared</RootNamespace>
+    <AssemblyName>ReporterShared</AssemblyName>
+    <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="FirebirdSql.Data.FirebirdClient">
+      <HintPath>..\lib\FirebirdSql.Data.FirebirdClient.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.DirectoryServices" />
+    <Reference Include="System.DirectoryServices.AccountManagement" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Services\Auth\AnonymousIdentity.cs" />
+    <Compile Include="Services\Auth\CustomIdentity.cs" />
+    <Compile Include="Services\Auth\CustomPrincipal.cs" />
+    <Compile Include="Services\Auth\Role.cs" />
+    <Compile Include="Extensions.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\ActiveDirectoryService\IAuthenticationService.cs" />
+    <Compile Include="Services\ActiveDirectoryService\ILdapServer.cs" />
+    <Compile Include="Services\ActiveDirectoryService\IUser.cs" />
+    <Compile Include="Services\ActiveDirectoryService\LdapAuthenticationService.cs" />
+    <Compile Include="Services\ActiveDirectoryService\LdapServer.cs" />
+    <Compile Include="Services\ActiveDirectoryService\LdapUser.cs" />
+    <Compile Include="Services\ActiveDirectoryService\LdapUserSearcher.cs" />
+    <Compile Include="Services\CreateReportService\IParmBuilder.cs" />
+    <Compile Include="Services\CreateReportService\IReportBuilder.cs" />
+    <Compile Include="Services\CreateReportService\IReportDirectory.cs" />
+    <Compile Include="Services\CreateReportService\IReportExecutionLogger.cs" />
+    <Compile Include="Services\CreateReportService\IReportSender.cs" />
+    <Compile Include="Services\CreateReportService\PdfReportResult.cs" />
+    <Compile Include="Services\CreateReportService\PdfReportSender.cs" />
+    <Compile Include="Services\CreateReportService\ReportDirectory.cs" />
+    <Compile Include="Services\CreateReportService\Reporter.cs" />
+    <Compile Include="Services\CreateReportService\ReportExecutionResult.cs" />
+    <Compile Include="Services\CreateReportService\ReportLoggingDecorator.cs" />
+    <Compile Include="Services\DbConnectionsFactory\DapperDbConnectionFactory.cs" />
+    <Compile Include="Services\DbConnectionsFactory\DatabaseConnectionName.cs" />
+    <Compile Include="Services\DbConnectionsFactory\DbConnection1CRepositoryBase.cs" />
+    <Compile Include="Services\DbConnectionsFactory\DbConnectionAsupRepositoryBase.cs" />
+    <Compile Include="Services\DbConnectionsFactory\DbConnectionPmControlRepositoryBase.cs" />
+    <Compile Include="Services\DbConnectionsFactory\DbConnectionSyteLineRepositoryBase.cs" />
+    <Compile Include="Services\DbConnectionsFactory\IDbConnectionFactory.cs" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

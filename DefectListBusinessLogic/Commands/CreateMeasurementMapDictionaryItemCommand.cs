@@ -6,7 +6,7 @@ using Dapper;
 using DefectListDomain.Commands;
 using DefectListDomain.Exceptions;
 using DefectListDomain.Models;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared.Services.DbConnectionsFactory;
 
 namespace DefectListBusinessLogic.Commands
 {

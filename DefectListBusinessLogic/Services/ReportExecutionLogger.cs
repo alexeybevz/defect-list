@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
 using DefectListDomain.Commands;
-using DefectListDomain.Models;
-using DefectListDomain.Services;
+using ReporterShared.Services.CreateReportService;
 
 namespace DefectListBusinessLogic.Services
 {

@@ -3,8 +3,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using Dapper;
 using DefectListDomain.ExternalData;
-using ReporterBusinessLogic;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared;
+using ReporterShared.Services.DbConnectionsFactory;
 
 namespace DefectListBusinessLogic.Queries
 {

@@ -1,10 +1,9 @@
-﻿using System.Threading.Tasks;
+﻿using DefectListBusinessLogic.Services;
 using DefectListDomain.CreatingReports;
 using DefectListDomain.Models;
 using DefectListDomain.ReportParameters;
-using DefectListDomain.Reports;
-using DefectListDomain.Services;
-using ReporterDomain.Services.CreateReportService;
+using System.Threading.Tasks;
+using ReporterShared.Services.CreateReportService;
 
 namespace DefectListBusinessLogic.Report
 {
@@ -28,11 +27,12 @@ namespace DefectListBusinessLogic.Report
 
         private async Task<bool> CreateAsync(DefectListItemsRptParm parm, string pathToReportDirectory)
         {
-            var reportParmBuilder = new DefectListItemsRptParmBuilder(parm);
+            PdfInitializer.Initialize();
 
-            var reportBuilder = new DefectListItemsReclamationRptBuilder(reportParmBuilder);
-            var reportSender = new CrRptPdfSender<DefectListItemsReclamation>(pathToReportDirectory);
-            var reporter = new Reporter<DefectListItemsReclamation>(reportBuilder, reportSender);
+            var reportParmBuilder = new DefectListItemsRptParmBuilder(parm);
+            var reportBuilder = new DefectListItemsReclamationPdfReportBuilder(reportParmBuilder);
+            var reportSender = new PdfReportSender(pathToReportDirectory);
+            var reporter = new Reporter<PdfReportResult>(reportBuilder, reportSender);
 
             var countReports = reporter.SendReports();
             return countReports > 0;

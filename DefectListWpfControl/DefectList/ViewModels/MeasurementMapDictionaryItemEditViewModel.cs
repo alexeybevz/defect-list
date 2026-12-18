@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using DefectListDomain.Models;
 using DefectListWpfControl.ViewModelImplement;
-using ReporterDomain.Auth;
+using ReporterShared.Services.Auth;
 
 namespace DefectListWpfControl.DefectList.ViewModels
 {

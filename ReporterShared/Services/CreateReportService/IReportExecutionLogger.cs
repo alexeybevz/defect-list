@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
-using DefectListDomain.Models;
 
-namespace DefectListDomain.Services
+namespace ReporterShared.Services.CreateReportService
 {
     public interface IReportExecutionLogger
     {

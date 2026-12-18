@@ -9,7 +9,7 @@ using DefectListDomain.Models;
 using DefectListWpfControl.DefectList.Commands.MeasurementMapDictionaryCommands;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.ViewModelImplement;
-using ReporterDomain.Auth;
+using ReporterShared.Services.Auth;
 
 namespace DefectListWpfControl.DefectList.ViewModels
 {

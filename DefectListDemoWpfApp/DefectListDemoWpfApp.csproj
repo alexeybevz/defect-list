@@ -127,13 +127,9 @@
       <Project>{b01f4af3-6e30-491d-9314-406a1e0a559e}</Project>
       <Name>DefectListWpfControl</Name>
     </ProjectReference>
-    <ProjectReference Include="..\ReporterBusinessLogic\ReporterBusinessLogic.csproj">
-      <Project>{BFE2C817-16EC-4BC3-9DB3-9F80F88C9DDF}</Project>
-      <Name>ReporterBusinessLogic</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\ReporterDomain\ReporterDomain.csproj">
-      <Project>{426E3487-47CB-44E3-9FDF-DA8A0691A951}</Project>
-      <Name>ReporterDomain</Name>
+    <ProjectReference Include="..\ReporterShared\ReporterShared.csproj">
+      <Project>{3cc8ed2e-8197-4010-b892-fe0460a827bc}</Project>
+      <Name>ReporterShared</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
@@ -153,4 +149,16 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <!--
+    Проблема: в .NET Framework загрузчик нативных DLL (P/Invoke) не сканирует
+    runtimes\win-x64\native, поэтому QuestPDF не находит questpdf_skia.dll
+    и падает с ошибкой загрузки нативной библиотеки.
+    Решение: после сборки/публикации копируем DLL и вставляем рядом с exe,
+    чтобы .NET Framework смог её найти. -->
+  <ItemGroup>
+    <Content Include="..\packages\QuestPDF.2026.9.2\runtimes\win-x64\native\questpdf_skia.dll">
+      <Link>questpdf_skia.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
 </Project>

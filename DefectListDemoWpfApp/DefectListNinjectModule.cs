@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Configuration;
-using System.Collections.Generic;
 using Ninject;
 using Ninject.Activation;
 using Ninject.Modules;
@@ -19,7 +17,7 @@ using DefectListWpfControl.DefectList.Factories;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.ViewModels;
 using DefectListWpfControl.DefectList.Views;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared.Services.CreateReportService;
 
 namespace DefectListDemoWpfApp
 {
@@ -27,15 +25,6 @@ namespace DefectListDemoWpfApp
     {
         public override void Load()
         {
-            var connections = new Dictionary<DatabaseConnectionName, ConnectionStringSettings>
-            {
-                {DatabaseConnectionName.PmControl, ConfigurationManager.ConnectionStrings["PMcontrol_Product"]},
-            };
-
-            Bind<IDictionary<DatabaseConnectionName, ConnectionStringSettings>>().ToConstant(connections)
-                .InSingletonScope();
-            Bind<IDbConnectionFactory>().To<DapperDbConnectionFactory>().InSingletonScope();
-
             Bind<IGetAllBomHeaderSubscribersQuery>().To<GetAllBomHeaderSubscribersQuery>().InTransientScope();
             Bind<ISubscribeUserOnBomHeaderCommand>().To<SubscribeUserOnBomHeaderCommand>().InTransientScope();
             Bind<IUnSubscribeUserOnBomHeaderCommand>().To<UnSubscribeUserOnBomHeaderCommand>().InTransientScope();
@@ -52,7 +41,7 @@ namespace DefectListDemoWpfApp
             Bind<IUpdateStateBomHeaderCommand>().To<UpdateStateBomHeaderCommand>().InTransientScope();
             Bind<BomHeadersStore>().ToSelf().InSingletonScope();
             Bind<SelectedBomHeaderStore>().ToSelf().InSingletonScope();
-            Bind<OpenedBomHeadersStore>().ToSelf().InSingletonScope();
+            Bind<DefectListItemWindowManager>().ToSelf().InSingletonScope();
 
             Bind<IGetAllRootItemsQuery>().To<GetAllRootItemsQuery>().InTransientScope();
             Bind<ICreateRootItemCommand>().To<CreateRootItemCommand>().InTransientScope();
@@ -221,10 +210,8 @@ namespace DefectListDemoWpfApp
 
             Bind<DefectListItemViewModel>().ToMethod(LoadDefectListItemViewModel);
 
-            Bind<DefectListItemWindow>().ToMethod(ctx => new DefectListItemWindow()
-            {
-                DataContext = ctx.Kernel.Get<DefectListItemViewModel>()
-            }).InTransientScope();
+            Bind<DefectListItemWindowFactory>().ToMethod(ctx =>
+                new DefectListItemWindowFactory(() => ctx.Kernel.Get<DefectListItemViewModel>())).InSingletonScope();
 
             Bind<ConsolidateBomItemsWindowFactory>().ToSelf().InTransientScope();
             Bind<RepairMethodToItemListWindowFactory>().ToSelf().InTransientScope();
@@ -271,7 +258,7 @@ namespace DefectListDemoWpfApp
                 ctx.Kernel.Get<SelectedBomHeaderStore>(),
                 ctx.Kernel.Get<BomHeaderSubscribersStore>(),
                 ctx.Kernel.Get<RootItemsStore>(),
-                ctx.Kernel.Get<OpenedBomHeadersStore>(),
+                ctx.Kernel.Get<DefectListItemWindowManager>(),
                 ctx.Kernel.Get<ProductsStore>(),
                 ctx.Kernel.Get<MeasurementMapDictionaryListWindowFactory>(),
                 ctx.Kernel.Get<RepairMethodToItemListWindowFactory>(),

@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using DefectListDomain.ReportParameters;
-using ReporterDomain.Services.CreateReportService;
+using ReporterShared.Services.CreateReportService;
 
 namespace DefectListBusinessLogic.Report
 {

@@ -12,7 +12,7 @@ using DefectListWpfControl.DefectList.Commands.BomHeaderCommands;
 using DefectListWpfControl.DefectList.Commands.ReportCommands;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.ViewModelImplement;
-using ReporterDomain.Auth;
+using ReporterShared.Services.Auth;
 using DeleteBomHeaderCommand = DefectListWpfControl.DefectList.Commands.BomHeaderCommands.DeleteBomHeaderCommand;
 using LoadBomItemsToBomHeaderCommand = DefectListWpfControl.DefectList.Commands.BomHeaderCommands.LoadBomItemsToBomHeaderCommand;
 using DefectListWpfControl.DefectList.Commands.MeasurementMapDictionaryCommands;
@@ -122,7 +122,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
         public bool IsCanExecuteSuperUserProperty => PermissionsStore.IsSuperUser;
 
         private readonly BomHeaderSubscribersStore _bomHeaderSubscribersStore;
-        private readonly OpenedBomHeadersStore _openedBomHeadersStore;
+        private readonly DefectListItemWindowManager _windowManager;
         private readonly BomHeadersStore _bomHeadersStore;
         private readonly SelectedBomHeaderStore _selectedBomHeaderStore;
         private readonly ObservableCollection<BomHeaderViewModel> _bomHeaderViewModels;
@@ -154,7 +154,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
             SelectedBomHeaderStore selectedBomHeaderStore,
             BomHeaderSubscribersStore bomHeaderSubscribersStore,
             RootItemsStore rootItemsStore,
-            OpenedBomHeadersStore openedBomHeadersStore,
+            DefectListItemWindowManager windowManager,
             ProductsStore productsStore,
             MeasurementMapDictionaryListWindowFactory measurementMapDictionaryListWindowFactory,
             RepairMethodToItemListWindowFactory repairMethodToItemListWindowFactory,
@@ -164,7 +164,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
             ISummaryByOrdersReport summaryByOrdersReport)
         {
             _bomHeaderSubscribersStore = bomHeaderSubscribersStore;
-            _openedBomHeadersStore = openedBomHeadersStore;
+            _windowManager = windowManager;
             _bomHeadersStore = bomHeadersStore;
             _selectedBomHeaderStore = selectedBomHeaderStore;
 
@@ -186,14 +186,14 @@ namespace DefectListWpfControl.DefectList.ViewModels
             OpenEditBomHeaderFormCommand = new OpenEditBomHeaderFormCommand(productsStore, _bomHeadersStore, _selectedBomHeaderStore, rootItemsStore, user);
             OpenAddBomHeaderFormBasedOnSelectedItemCommand = new OpenAddBomHeaderFormBasedOnSelectedItemCommand(productsStore, _bomHeadersStore, _selectedBomHeaderStore, rootItemsStore, user);
             DeleteBomHeaderCommand = new DeleteBomHeaderCommand(_selectedBomHeaderStore, _bomHeadersStore);
-            ExecuteDoubleClickOnBomHeaderCommand = new ExecuteDoubleClickOnBomHeaderCommand(_openedBomHeadersStore);
+            ExecuteDoubleClickOnBomHeaderCommand = new ExecuteDoubleClickOnBomHeaderCommand(_windowManager);
             FilterSettingsCommand = new OpenFilterSettingsCommand(this, _bomHeadersStore);
             OpenMeasurementMapDictionaryListWindowCommand = new OpenMeasurementMapDictionaryListWindowCommand(measurementMapDictionaryListWindowFactory);
             OpenRepairMethodToItemListWindowCommand = new OpenRepairMethodToItemListWindowCommand(repairMethodToItemListWindowFactory);
             OpenRepairMethodListWindowCommand = new OpenRepairMethodListWindowCommand(repairMethodListWindowFactory);
 
             _selectedBomHeaderStore.SelectedBomHeaderChanged += SelectedBomHeaderStore_SelectedBomHeaderChanged;
-            _openedBomHeadersStore.RequestOnLoadBomHeaders += Request_LoadBomHeaders;
+            _windowManager.RequestOnLoadBomHeaders += Request_LoadBomHeaders;
             _bomHeadersStore.BomHeadersLoaded += BomHeadersStore_BomHeadersLoaded;
             _bomHeadersStore.BomHeaderAdded += BomHeadersStore_BomHeaderAdded;
             _bomHeadersStore.BomHeaderUpdated += BomHeadersStore_BomHeaderUpdated;
@@ -213,7 +213,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
             SelectedBomHeaderStore selectedBomHeaderStore,
             BomHeaderSubscribersStore bomHeaderSubscribersStore,
             RootItemsStore rootItemsStore,
-            OpenedBomHeadersStore openedBomHeadersStore,
+            DefectListItemWindowManager windowManager,
             ProductsStore productsStore,
             MeasurementMapDictionaryListWindowFactory measurementMapDictionaryListWindowFactory,
             RepairMethodToItemListWindowFactory repairMethodToItemListWindowFactory,
@@ -228,7 +228,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
                 selectedBomHeaderStore,
                 bomHeaderSubscribersStore,
                 rootItemsStore,
-                openedBomHeadersStore,
+                windowManager,
                 productsStore,
                 measurementMapDictionaryListWindowFactory,
                 repairMethodToItemListWindowFactory,
@@ -243,7 +243,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
         protected override void ExecuteDispose()
         {
             _selectedBomHeaderStore.SelectedBomHeaderChanged -= SelectedBomHeaderStore_SelectedBomHeaderChanged;
-            _openedBomHeadersStore.RequestOnLoadBomHeaders -= Request_LoadBomHeaders;
+            _windowManager.RequestOnLoadBomHeaders -= Request_LoadBomHeaders;
             _bomHeadersStore.BomHeadersLoaded -= BomHeadersStore_BomHeadersLoaded;
             _bomHeadersStore.BomHeaderAdded -= BomHeadersStore_BomHeaderAdded;
             _bomHeadersStore.BomHeaderUpdated -= BomHeadersStore_BomHeaderUpdated;
@@ -271,7 +271,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
 
             foreach (var bomHeader in _bomHeadersStore.BomHeaders)
             {
-                _bomHeaderViewModels.Add(new BomHeaderViewModel(_bomHeadersStore, _bomHeaderSubscribersStore, _openedBomHeadersStore, bomHeader));
+                _bomHeaderViewModels.Add(new BomHeaderViewModel(_bomHeadersStore, _bomHeaderSubscribersStore, _windowManager, bomHeader));
             }
 
             _bomHeadersView = CollectionViewSource.GetDefaultView(_bomHeaderViewModels);
@@ -284,7 +284,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
 
         private void BomHeadersStore_BomHeaderAdded(BomHeader bomHeader)
         {
-            _bomHeaderViewModels.Insert(0, new BomHeaderViewModel(_bomHeadersStore, _bomHeaderSubscribersStore, _openedBomHeadersStore, bomHeader));
+            _bomHeaderViewModels.Insert(0, new BomHeaderViewModel(_bomHeadersStore, _bomHeaderSubscribersStore, _windowManager, bomHeader));
         }
 
         private void BomHeadersStore_BomHeaderUpdated(BomHeader bomHeader)

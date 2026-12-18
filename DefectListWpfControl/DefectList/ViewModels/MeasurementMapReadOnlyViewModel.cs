@@ -11,7 +11,7 @@ using DefectListWpfControl.DefectList.Commands.MeasurementMapCommands;
 using DefectListWpfControl.DefectList.Commands.ReportCommands;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.ViewModelImplement;
-using ReporterDomain.Auth;
+using ReporterShared.Services.Auth;
 
 namespace DefectListWpfControl.DefectList.ViewModels
 {

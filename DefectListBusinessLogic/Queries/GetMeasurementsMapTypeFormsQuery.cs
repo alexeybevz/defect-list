@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Dapper;
 using DefectListDomain.Models;
 using DefectListDomain.Queries;
-using ReporterBusinessLogic.Services.DbConnectionsFactory;
+using ReporterShared.Services.DbConnectionsFactory;
 
 namespace DefectListBusinessLogic.Queries
 {

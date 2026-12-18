@@ -5,7 +5,6 @@ using System.Windows;
 using DefectListWpfControl.DefectList.Factories;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.ViewModels;
-using DefectListWpfControl.DefectList.Views;
 using DefectListWpfControl.ViewModelImplement;
 
 namespace DefectListWpfControl.DefectList.Commands.BomItemCommands

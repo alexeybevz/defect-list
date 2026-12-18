@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Threading.Tasks;
-using DefectListDomain.Services;
-using ReporterDomain.Services.CreateReportService;
 
-namespace DefectListBusinessLogic.Report
+namespace ReporterShared.Services.CreateReportService
 {
     public abstract class ReportLoggingDecorator<TResult>
     {

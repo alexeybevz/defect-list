@@ -6,7 +6,7 @@ using DefectListDomain.Models;
 using DefectListWpfControl.ViewModelImplement;
 using DefectListWpfControl.DefectList.Stores;
 using DefectListWpfControl.DefectList.Commands.BomHeaderCommands;
-using ReporterDomain.Auth;
+using ReporterShared.Services.Auth;
 
 namespace DefectListWpfControl.DefectList.ViewModels
 {
@@ -50,7 +50,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
         public ICommand SetWorkInProgressStateCommand { get; private set; }
         public ICommand DoubleClickBomHeaderCommand { get; private set; }
 
-        public BomHeaderViewModel(BomHeadersStore bomHeadersStore, BomHeaderSubscribersStore bomHeaderSubscribersStore, OpenedBomHeadersStore openedBomHeadersStore, BomHeader bomHeader)
+        public BomHeaderViewModel(BomHeadersStore bomHeadersStore, BomHeaderSubscribersStore bomHeaderSubscribersStore, DefectListItemWindowManager windowManager, BomHeader bomHeader)
         {
             var user = Thread.CurrentPrincipal.Identity as CustomIdentity;
             BomHeader = bomHeader;
@@ -63,10 +63,10 @@ namespace DefectListWpfControl.DefectList.ViewModels
                 IsUserSubscribeOnBomHeader = _bomHeaderSubscribersStore.BomHeaderSubscribers.Any(x => x.BomId == BomId && x.UserId == user.UserId);
             };
 
-            CreateCommands(bomHeadersStore, openedBomHeadersStore, user);
+            CreateCommands(bomHeadersStore, windowManager, user);
         }
 
-        private void CreateCommands(BomHeadersStore bomHeadersStore, OpenedBomHeadersStore openedBomHeadersStore, CustomIdentity user)
+        private void CreateCommands(BomHeadersStore bomHeadersStore, DefectListItemWindowManager windowManager, CustomIdentity user)
         {
             SubscribeUserOnBomHeaderCommand = new SubscribeUserOnBomHeaderCommand(this, _bomHeaderSubscribersStore);
             UnSubscribeUserOnBomHeaderCommand = new UnSubscribeUserOnBomHeaderCommand(this, _bomHeaderSubscribersStore);
@@ -75,7 +75,7 @@ namespace DefectListWpfControl.DefectList.ViewModels
             SetClosedStateCommand = new UpdateStateBomHeaderCommand(this, bomHeadersStore, user.Name, BomHeaderState.Closed);
             SetWorkInProgressStateCommand = new UpdateStateBomHeaderCommand(this, bomHeadersStore, user.Name, BomHeaderState.WorkInProgress);
 
-            DoubleClickBomHeaderCommand = new DoubleClickBomHeaderCommand(openedBomHeadersStore, this);
+            DoubleClickBomHeaderCommand = new DoubleClickBomHeaderCommand(windowManager, this);
         }
 
         public void Update(BomHeader bh)
