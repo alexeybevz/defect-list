@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="DefectListBusinessLogic/DefectListBusinessLogic.csproj" Id="ef1807d2-4f9a-4656-9999-bb7fa651cbed">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="DefectListDemoWpfApp/DefectListDemoWpfApp.csproj" Id="3a211a1e-2940-4db3-bf5e-8e06af6ff58e">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="DefectListDomain/DefectListDomain.csproj" Id="2db21209-dff6-43e3-93d0-b3b84dbf3bb4" />
+  <Project Path="DefectListWpfControl/DefectListWpfControl.csproj" Id="b01f4af3-6e30-491d-9314-406a1e0a559e">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="ReporterShared/ReporterShared.csproj" Id="3cc8ed2e-8197-4010-b892-fe0460a827bc" />
+</Solution>
